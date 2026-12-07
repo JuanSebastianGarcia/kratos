@@ -1,6 +1,6 @@
 // Construye la carpeta www/ que Capacitor mete dentro del APK.
 import { build } from 'esbuild';
-import { rmSync, mkdirSync, copyFileSync } from 'node:fs';
+import { rmSync, mkdirSync, copyFileSync, cpSync } from 'node:fs';
 
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www', { recursive: true });
@@ -18,4 +18,6 @@ await build({
 });
 
 copyFileSync('src/index.html', 'www/index.html');
+// fotos de los ejercicios del catálogo base (las genera scripts/imagenes.mjs)
+cpSync('resources/ejercicios', 'www/ejercicios', { recursive: true });
 console.log('www/ listo');

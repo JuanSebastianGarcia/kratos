@@ -66,6 +66,15 @@ button.day{border:0;padding:0;width:100%}.day:disabled{opacity:.35;cursor:defaul
 .dtog{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--tx2);font-weight:700;font-size:14px}
 .dtog.on{background:var(--acc);color:var(--acc-tx);border-color:var(--acc)}
 .item{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+/* fotos de los ejercicios */
+.ejimg{flex-shrink:0;border-radius:10px;border:0;padding:0;background:var(--s2) center/cover no-repeat;color:var(--mut);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ejfotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ejfotos.uno{grid-template-columns:1fr}
+.ejfotos.grande{grid-template-columns:1fr}
+.ejfotos button{border:0;padding:0;background:transparent;display:block;position:relative}
+.ejfotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--s2);display:block}
+.ejfotos.uno img{aspect-ratio:auto;max-height:320px;object-fit:contain}
+.ejfotos small{position:absolute;left:8px;bottom:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:999px}
 .num{width:28px;height:28px;border-radius:8px;background:var(--s2);color:var(--acc);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .mini{width:58px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);text-align:center;font-size:15px;font-weight:700;outline:none}
 .mini:focus{border-color:var(--acc)}
@@ -141,6 +150,7 @@ input.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;b
 <div id="root"><div class="loading">Cargando…</div></div>
 <div id="layer"></div>
 <input type="file" id="importFile" hidden>
+<input type="file" id="fotoFile" accept="image/*" hidden>
 <script src="native.js"></script>
 <script>
 (function(){
@@ -196,11 +206,12 @@ const I = {
  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
  upload:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>',
  download:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>',
+ cam:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
  tool:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>'
 };
 
 /* ---------- estado ---------- */
-const S = { ejercicios: [], rutinas: [], perfil: { pesoMeta: null }, sesiones: [], medidas: [], analisis: [], activo: null };
+const S = { ejercicios: [], rutinas: [], perfil: { pesoMeta: null }, sesiones: [], medidas: [], analisis: [], activo: null, fotos: {} };
 const ui = { view: 'inicio', draft: null, picker: null, sheet: null, toast: null, statsPer: 8, statsEj: null,
   coach: { obj: ['Hipertrofia'], fuentes: { rutinas: true, pesos: true, descansos: true, medidas: true }, semanas: 8, run: null },
   analisisId: null, chatBusy: false, medidaDraft: null, saveNote: '' };
@@ -317,6 +328,8 @@ async function boot(){
   try {
     const raw = await KN.storage.get(STORE_KEY);
     if (raw) applyLoaded(JSON.parse(raw));
+    const rf = await KN.storage.get(FOTOS_KEY);
+    if (rf) { const f = JSON.parse(rf); if (isObj(f)) S.fotos = f; }
   } catch(e) {
     ui.saveNote = 'No se pudieron leer los datos guardados en este celular.';
   }
@@ -340,6 +353,7 @@ async function boot(){
 /* ----- exportar / importar ----- */
 function exportarDatos(){
   const o = {}; DATA_KEYS.forEach(k => { o[k] = S[k]; });
+  if (Object.keys(S.fotos).length) o.fotos = S.fotos; // fotos propias de los ejercicios
   const nombre = 'kratos-datos-' + todayISO() + '.json';
   KN.exportFile(nombre, JSON.stringify(o, null, 2))
     .then(r => toast(r && r.saved ? 'Copia guardada en ' + r.saved + ' (' + nombre + ').' : 'Copia lista para compartir.'))
@@ -376,17 +390,19 @@ function normalizar(o){
   if (o.medidas) r.medidas = o.medidas.filter(m => isObj(m) && m.fecha).map(m => ({ id: String(m.id || uid()), fecha: String(m.fecha).slice(0, 10), peso: num(m.peso) || null, grasa: num(m.grasa) || null, partes: isObj(m.partes) ? m.partes : {} }));
   if (o.analisis) r.analisis = o.analisis.filter(a => isObj(a) && isObj(a.res)).map(a => Object.assign({}, a, { id: String(a.id || uid()), fecha: isNaN(toMs(a.fecha)) ? Date.now() : toMs(a.fecha), objetivos: Array.isArray(a.objetivos) ? a.objetivos : [], semanas: +a.semanas || 0, chat: Array.isArray(a.chat) ? a.chat : [],
     res: Object.assign({ puntaje: 0, veredicto: '', resumen: '' }, a.res, { areas: Array.isArray(a.res.areas) ? a.res.areas.filter(isObj) : [], cambios: Array.isArray(a.res.cambios) ? a.res.cambios.filter(isObj) : [] }) }));
+  if (isObj(o.fotos)) { r.fotos = {}; Object.keys(o.fotos).forEach(k => { const v = o.fotos[k]; if (typeof v === 'string' && /^data:image\/(webp|jpeg|png);base64,/.test(v)) r.fotos[k] = v; }); }
   return r;
 }
-const NOMBRES = { ejercicios: 'ejercicios', rutinas: 'rutinas', perfil: 'perfil', sesiones: 'entrenos', medidas: 'registros de medidas', analisis: 'análisis' };
+const NOMBRES = { ejercicios: 'ejercicios', rutinas: 'rutinas', perfil: 'perfil', sesiones: 'entrenos', medidas: 'registros de medidas', analisis: 'análisis', fotos: 'fotos de ejercicios' };
 function importarTexto(txt){
   let r;
   try { r = normalizar(JSON.parse(txt)); }
   catch(e) { toast(typeof e === 'string' ? e : 'El archivo no es un JSON válido.'); return; }
-  const lista = Object.keys(r).map(k => k === 'perfil' ? 'perfil' : r[k].length + ' ' + NOMBRES[k]).join(', ');
+  const lista = Object.keys(r).map(k => k === 'perfil' ? 'perfil' : (k === 'fotos' ? Object.keys(r.fotos).length : r[k].length) + ' ' + NOMBRES[k]).join(', ');
   confirmar('¿Importar datos?', 'Se van a reemplazar: ' + lista + '. Lo que no venga en el archivo se mantiene. Te recomendamos exportar una copia antes.', 'Importar', () => {
     Object.keys(r).forEach(k => { S[k] = r[k]; });
     ensureBase(); ordenar(); aplicarAcento(); persist();
+    if (r.fotos) saveFotos();
     toast('Datos importados.'); render();
   });
 }
@@ -397,6 +413,13 @@ document.getElementById('importFile').addEventListener('change', e => {
   rd.onload = () => importarTexto(String(rd.result || ''));
   rd.onerror = () => toast('No se pudo leer el archivo.');
   rd.readAsText(f);
+});
+
+document.getElementById('fotoFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0], id = ui.fotoPara; e.target.value = ''; ui.fotoPara = null;
+  if (!f || !id) return;
+  prepararFoto(f).then(d => { S.fotos[id] = d; saveFotos(); toast('Foto guardada.'); render(); renderLayer(); })
+    .catch(() => toast('No se pudo leer la foto.'));
 });
 
 /* ----- botón atrás de Android ----- */
@@ -415,6 +438,42 @@ function atras(){
 const ejById = id => S.ejercicios.find(e => e.id === id);
 const ejName = id => (ejById(id) || {}).nombre || 'Ejercicio';
 const rutById = id => S.rutinas.find(r => r.id === id);
+/* ----- fotos de los ejercicios -----
+   Catálogo base: www/ejercicios/<slug>-0.webp (posición inicial) y -1.webp (final), de free-exercise-db (dominio público).
+   Las genera scripts/imagenes.mjs y se encuentran por el nombre del ejercicio.
+   Fotos propias: S.fotos[ejId] = imagen en data URL (WebP). Se guardan aparte (FOTOS_KEY) y tienen prioridad. */
+const FOTOS_KEY = 'kratos_fotos_v1';
+const FOTOS_BASE = new Set('press-de-banca press-inclinado-con-barra press-inclinado-con-mancuernas aperturas-con-mancuernas cruces-en-polea fondos-en-paralelas dominadas jalon-al-pecho remo-con-barra remo-con-mancuerna remo-en-polea-baja peso-muerto face-pull press-militar press-con-mancuernas-sentado elevaciones-laterales pajaros curl-con-barra curl-con-mancuernas curl-martillo press-frances extension-en-polea fondos-en-banco sentadilla prensa zancadas extension-de-cuadriceps curl-femoral peso-muerto-rumano elevacion-de-pantorrilla hip-thrust plancha crunch-en-polea elevacion-de-piernas'.split(' '));
+const imgSlug = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function fotosEj(ejId){
+  if (S.fotos[ejId]) return [S.fotos[ejId]];
+  const e = ejById(ejId), sl = e && imgSlug(e.nombre);
+  return sl && FOTOS_BASE.has(sl) ? ['ejercicios/' + sl + '-0.webp', 'ejercicios/' + sl + '-1.webp'] : [];
+}
+// Miniatura cuadrada. Con accion = true se toca para ver la foto en grande o agregar una propia.
+function miniEj(ejId, px, accion){
+  const f = fotosEj(ejId), st = 'width:' + px + 'px;height:' + px + 'px' + (f.length ? ';background-image:url(' + f[f.length > 1 ? 1 : 0] + ')' : '');
+  const lbl = 'Foto de ' + esc(ejName(ejId));
+  return accion ? '<button class="ejimg" style="' + st + '" data-a="fotoEj" data-id="' + esc(ejId) + '" aria-label="' + lbl + '">' + (f.length ? '' : I.cam) + '</button>'
+    : '<span class="ejimg" style="' + st + '" role="img" aria-label="' + lbl + '">' + (f.length ? '' : I.cam) + '</span>';
+}
+function saveFotos(){ return KN.storage.set(FOTOS_KEY, JSON.stringify(S.fotos)).catch(() => toast('No se pudo guardar la foto en el celular.')); }
+// Reduce la foto elegida (máx. 640 px) y la pasa a WebP (o JPEG si el celular no sabe hacer WebP).
+function prepararFoto(file){
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      let d = c.toDataURL('image/webp', 0.75);
+      if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', 0.8);
+      ok(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(); };
+    img.src = url;
+  });
+}
 /* Serie guardada: { kg, reps, descanso, pasos? }. kg/reps = el mejor peso de la serie (para récords y gráficas).
    "pasos" solo existe en pirámides (varios pesos) o unilaterales ({ I: {kg,reps}, D: {kg,reps} }). Siempre en kg. */
 const celdasG = x => x.pasos ? x.pasos.reduce((t, p) => t.concat(p.I || p.D ? [p.I, p.D].filter(Boolean) : [p]), []) : [x];
@@ -604,7 +663,7 @@ function vEditor(){
     const uniCampo = '<label class="row" style="gap:8px;flex:1;min-width:140px;padding-bottom:6px"><button class="sw' + (it.unilateral ? ' on' : '') + '" data-a="toggleUni" data-i="' + i + '" role="switch" aria-checked="' + !!it.unilateral + '" aria-label="Unilateral"></button><span class="col" style="gap:1px"><span style="font-size:14px;font-weight:600">Unilateral</span><span class="mut" style="font-size:11px">Cada lado por separado</span></span></label>';
     const descCampo = esUltimo ? '<label class="col" style="gap:4px;flex:1;min-width:130px"><span class="lbl">' + (enG ? 'Descanso tras la ronda' : 'Descanso') + '</span><select class="field" style="height:40px;font-size:15px;border-radius:10px" data-ch="item" data-i="' + i + '" data-f="descanso">' + desc.map(x => '<option value="' + x + '"' + (dv === x ? ' selected' : '') + '>' + (x ? mmss(x) + ' (con alarma)' : 'Libre (sin límite)') + '</option>').join('') + '</select></label>' : '';
     const top = enG && esPrimero ? '<div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:12px">Se hacen seguidos, sin descanso entre ellos</span></div>' : '';
-    items += '<div class="card' + (enG ? ' hi' : '') + '" style="padding:12px 12px 14px;gap:10px' + (enG ? ';background:rgba(var(--acc-rgb),.06)' : '') + '">' + top + '<div class="row"><span class="num"' + (enG ? ' style="background:var(--acc);color:var(--acc-tx)"' : '') + '>' + (enG ? letra : (i+1)) + '</span><span style="flex:1;font-weight:600">' + esc(ejName(it.ejId)) + '</span><button class="ico" style="width:36px;height:36px" data-a="mover" data-i="' + i + '" data-d="-1" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>' + I.up + '</button><button class="ico" style="width:36px;height:36px" data-a="mover" data-i="' + i + '" data-d="1" aria-label="Bajar"' + (i === d.items.length - 1 ? ' disabled' : '') + '>' + I.dn + '</button><button class="ico" style="width:36px;height:36px;color:var(--mut)" data-a="quitarItem" data-i="' + i + '" aria-label="Quitar">' + I.x + '</button></div>' +
+    items += '<div class="card' + (enG ? ' hi' : '') + '" style="padding:12px 12px 14px;gap:10px' + (enG ? ';background:rgba(var(--acc-rgb),.06)' : '') + '">' + top + '<div class="row"><span class="num"' + (enG ? ' style="background:var(--acc);color:var(--acc-tx)"' : '') + '>' + (enG ? letra : (i+1)) + '</span>' + miniEj(it.ejId, 44, true) + '<span style="flex:1;font-weight:600">' + esc(ejName(it.ejId)) + '</span><button class="ico" style="width:36px;height:36px" data-a="mover" data-i="' + i + '" data-d="-1" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>' + I.up + '</button><button class="ico" style="width:36px;height:36px" data-a="mover" data-i="' + i + '" data-d="1" aria-label="Bajar"' + (i === d.items.length - 1 ? ' disabled' : '') + '>' + I.dn + '</button><button class="ico" style="width:36px;height:36px;color:var(--mut)" data-a="quitarItem" data-i="' + i + '" aria-label="Quitar">' + I.x + '</button></div>' +
       '<div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-end">' + uniCampo + descCampo + (esUltimo ? '' : '<span class="mut" style="font-size:12px;padding-bottom:10px">Sin descanso, sigue ' + String.fromCharCode(66 + i - st) + '</span>') + '</div></div>';
     if (i < d.items.length - 1) {
       const unido = enG && d.items[i+1].grupo === it.grupo;
@@ -626,7 +685,7 @@ function vPicker(){
   const list = S.ejercicios.filter(e => !q || e.nombre.toLowerCase().includes(q) || e.grupo.toLowerCase().includes(q));
   const by = {}; list.forEach(e => { (by[e.grupo] = by[e.grupo] || []).push(e); });
   let body = '';
-  GRUPOS.forEach(g => { if (!by[g]) return; body += '<span class="sec" style="margin-top:6px">' + g + '</span>' + by[g].sort((a,b) => a.nombre.localeCompare(b.nombre)).map(e => '<button class="item" style="text-align:left;color:var(--tx)" data-a="elegirEj" data-id="' + e.id + '"><span style="flex:1">' + esc(e.nombre) + '</span>' + I.plus + '</button>').join(''); });
+  GRUPOS.forEach(g => { if (!by[g]) return; body += '<span class="sec" style="margin-top:6px">' + g + '</span>' + by[g].sort((a,b) => a.nombre.localeCompare(b.nombre)).map(e => '<button class="item" style="text-align:left;color:var(--tx)" data-a="elegirEj" data-id="' + e.id + '">' + miniEj(e.id, 40) + '<span style="flex:1">' + esc(e.nombre) + '</span>' + I.plus + '</button>').join(''); });
   if (!body) body = '<p class="note">No hay ejercicios con ese nombre. Créalo abajo.</p>';
   return '<div class="scrim" data-a="cerrarPicker"><div class="sheet" data-stop role="dialog" aria-label="Elegir ejercicio"><div class="row between"><span class="disp" style="font-size:20px">Añadir ejercicio</span><button class="ico" data-a="cerrarPicker" aria-label="Cerrar">' + I.x + '</button></div>' +
     '<label class="row field" style="gap:10px;color:var(--mut)">' + I.search + '<input data-in="pickerQ" value="' + esc(ui.picker.q || '') + '" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" style="flex:1;background:transparent;border:0;outline:none;color:var(--tx)"></label>' +
@@ -649,7 +708,7 @@ function vPrevia(){
   const cambiado = it.map(x => x.ejId).join() !== r.items.map(x => x.ejId).join();
   const lista = bl.map(([s, e], k) => {
     const bi = e > s, nombres = [];
-    for (let i = s; i <= e; i++) nombres.push('<span class="row" style="gap:8px;flex-wrap:wrap">' + (bi ? '<span class="num" style="width:22px;height:22px;font-size:11px;background:var(--acc);color:var(--acc-tx)">' + String.fromCharCode(65 + i - s) + '</span>' : '') + '<span style="font-weight:600">' + esc(ejName(it[i].ejId)) + '</span>' + (it[i].unilateral ? '<span class="tag" style="font-size:10px;padding:2px 7px">Unilateral</span>' : '') + '</span>');
+    for (let i = s; i <= e; i++) nombres.push('<span class="row" style="gap:8px;flex-wrap:wrap">' + (bi ? '<span class="num" style="width:22px;height:22px;font-size:11px;background:var(--acc);color:var(--acc-tx)">' + String.fromCharCode(65 + i - s) + '</span>' : '') + miniEj(it[i].ejId, 36) + '<span style="font-weight:600">' + esc(ejName(it[i].ejId)) + '</span>' + (it[i].unilateral ? '<span class="tag" style="font-size:10px;padding:2px 7px">Unilateral</span>' : '') + '</span>');
     return '<div class="item" style="align-items:flex-start;padding:12px"><span class="num">' + (k + 1) + '</span><div class="col" style="gap:6px;flex:1;min-width:0">' + (bi ? '<span class="tag acc" style="align-self:flex-start">Biserie</span>' : '') + nombres.join('') + '<span class="mut" style="font-size:12px">Descanso ' + descTxt(it[e].descanso) + '</span></div>' +
       '<div class="col" style="gap:4px"><button class="ico" style="width:36px;height:36px" data-a="moverPrevia" data-k="' + k + '" data-d="-1" aria-label="Subir"' + (k === 0 ? ' disabled' : '') + '>' + I.up + '</button><button class="ico" style="width:36px;height:36px" data-a="moverPrevia" data-k="' + k + '" data-d="1" aria-label="Bajar"' + (k === bl.length - 1 ? ' disabled' : '') + '>' + I.dn + '</button></div></div>';
   }).join('');
@@ -702,6 +761,12 @@ function nuevaSerie(ex, k){
 }
 const serieVacia = ex => ({ pasos: [pasoNuevo(ex, () => null, () => null)], done: true, skip: true, descanso: null });
 // Línea bajo el nombre del ejercicio con la fecha del mejor entreno (vacía si no hay historial).
+// Fotos del ejercicio en la pantalla del entreno (inicio y final). Sin foto: botón para agregar una.
+function fotosEntreno(ejId){
+  const f = fotosEj(ejId);
+  if (!f.length) return '<button class="tag" style="border:0;cursor:pointer;align-self:flex-start;display:flex;gap:6px;align-items:center" data-a="fotoEj" data-id="' + esc(ejId) + '">' + I.cam + 'Agregar foto del ejercicio</button>';
+  return '<div class="ejfotos' + (f.length > 1 ? '' : ' uno') + '">' + f.map((src, i) => '<button data-a="fotoEj" data-id="' + esc(ejId) + '" aria-label="Ver foto en grande"><img src="' + src + '" alt="' + (f.length > 1 ? (i ? 'Posición final' : 'Posición inicial') : 'Foto') + ' de ' + esc(ejName(ejId)) + '" loading="lazy">' + (f.length > 1 ? '<small>' + (i ? 'Final' : 'Inicio') + '</small>' : '') + '</button>').join('') + '</div>';
+}
 function mejorTxt(ejId){ const m = mejorEj(ejId); return m ? '<span class="mut" style="font-size:12px">Referencia: mejor entreno, ' + esc(dstr(m.inicio)) + ' (' + esc(relDay(m.inicio)) + ')</span>' : ''; }
 const histIdx = (ex, r) => ex.series.slice(0, r).filter(z => !z.skip).length;
 function exNuevo(ejId, uni, descanso, grupo){
@@ -766,13 +831,13 @@ function vEntreno(){
   if (!esBi) {
     const ex = a.ejercicios[a.idx];
     const rows = ex.series.map((s, r) => filasSerie(a.idx, r, '<span style="text-align:center;font-weight:700">' + (r+1) + '</span>', !!(abierta && abierta.r === r))).join('');
-    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span>' + mejorTxt(ex.ejId) + '</div>' + segUnidad(a.idx) + '</div>' +
+    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span>' + mejorTxt(ex.ejId) + '</div>' + segUnidad(a.idx) + '</div>' + fotosEntreno(ex.ejId) +
       (abierta ? '<button class="btn ghost" style="height:46px;font-size:15px" data-a="abrirBiserie">' + I.link + ' Hacer biserie con otro ejercicio</button>' : '') +
       '<div class="sets"><div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">' + ex.unidad + '</span><span style="text-align:center">Reps</span><span></span></div>' + rows + botonesSerie(ex.series.length > 1, 'serie') + '</div>';
   } else {
     const ultimo = a.ejercicios[m[m.length - 1]];
     cuerpo = '<div class="col" style="gap:8px"><div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:13px;flex:1">' + (abierta ? 'Ronda ' + (abierta.r + 1) + ' de ' + R : R + ' rondas hechas') + '</span>' + (abierta ? '<button class="tag" style="border:0;cursor:pointer" data-a="deshacerBiserie">Deshacer</button>' : '') + '</div>' +
-      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span><span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + mejorTxt(a.ejercicios[i].ejId) + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
+      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span>' + miniEj(a.ejercicios[i].ejId, 48, true) + '<span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + mejorTxt(a.ejercicios[i].ejId) + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
       '<div class="item" style="font-size:13px;color:var(--tx2);padding:10px 12px">Haz ' + m.map(L).join(' y luego ') + ' sin descansar. El descanso (' + descTxt(ultimo.descanso) + ') arranca al terminar la ronda.</div>';
     for (let r = 0; r < R; r++) {
       const cur = abierta && abierta.r === r, done = m.every(i => { const s = a.ejercicios[i].series[r]; return !s || s.done; });
@@ -1571,6 +1636,13 @@ function vSheet(){
     h = '<span class="disp" style="font-size:22px">Meta de peso</span><input class="field" id="metaIn" inputmode="decimal" placeholder="Ej: 80" value="' + (S.perfil.pesoMeta ? fmt(S.perfil.pesoMeta) : '') + '" aria-label="Meta de peso en kg"><button class="btn" data-a="guardarMeta">Guardar meta</button>' + (S.perfil.pesoMeta ? '<button class="btn soft" data-a="quitarMeta">Quitar meta</button>' : '');
   } else if (s.tipo === 'ia') {
     h = vSheetIA(s);
+  } else if (s.tipo === 'foto') {
+    const f = fotosEj(s.ejId), propia = !!S.fotos[s.ejId];
+    h = '<div class="row between"><span class="disp" style="font-size:20px;min-width:0">' + esc(ejName(s.ejId)) + '</span><button class="ico" data-a="cerrarSheet" aria-label="Cerrar">' + I.x + '</button></div>' +
+      (f.length ? '<div class="ejfotos grande' + (f.length > 1 ? '' : ' uno') + '">' + f.map((src, i) => '<button><img src="' + src + '" alt="Foto de ' + esc(ejName(s.ejId)) + '">' + (f.length > 1 ? '<small>' + (i ? 'Final' : 'Inicio') + '</small>' : '') + '</button>').join('') + '</div>' : '<p class="note" style="margin:0">Este ejercicio aún no tiene foto. Puedes tomar o elegir una de tu galería.</p>') +
+      '<button class="btn" data-a="elegirFoto">' + I.cam + (propia ? 'Cambiar mi foto' : f.length ? 'Usar una foto mía' : 'Agregar foto') + '</button>' +
+      (propia ? '<button class="btn soft" style="color:var(--bad)" data-a="quitarFoto">' + I.trash + 'Quitar mi foto</button>' : '') +
+      (!propia && f.length ? '<span class="note" style="margin:0;font-size:12px">Fotos de free-exercise-db (dominio público).</span>' : '');
   } else if (s.tipo === 'confirmar') {
     h = '<span class="disp" style="font-size:22px">' + esc(s.titulo) + '</span><span class="tx2">' + esc(s.texto) + '</span><button class="btn" style="background:var(--bad)" data-a="confirmarSi">' + esc(s.boton) + '</button><button class="btn soft" data-a="cerrarSheet">Cancelar</button>';
   }
@@ -1580,6 +1652,9 @@ function confirmar(titulo, texto, boton, fn){ ui.sheet = { tipo: 'confirmar', ti
 
 /* ---------- acciones ---------- */
 const A = {
+  fotoEj: el => { ui.sheet = { tipo: 'foto', ejId: el.dataset.id }; renderLayer(); },
+  elegirFoto: () => { ui.fotoPara = ui.sheet && ui.sheet.ejId; document.getElementById('fotoFile').click(); },
+  quitarFoto: () => { delete S.fotos[ui.sheet.ejId]; saveFotos(); toast('Foto quitada.'); render(); renderLayer(); },
   go: el => go(el.dataset.v),
   nuevaRutina: () => { ui.draft = { id: uid(), nombre: '', dias: [], items: [], isNew: true }; go('editor'); },
   editar: el => { const r = rutById(el.dataset.id); ui.draft = JSON.parse(JSON.stringify(r)); ui.draft.dias = ui.draft.dias || []; go('editor'); },

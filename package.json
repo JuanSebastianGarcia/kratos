@@ -7,7 +7,8 @@
     "adaptar": "node scripts/adaptar.mjs",
     "build": "node scripts/build.mjs",
     "sync": "npm run build && npx cap sync android",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "imagenes": "node scripts/imagenes.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",
