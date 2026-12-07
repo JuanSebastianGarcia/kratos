@@ -12,6 +12,22 @@ El color de acento se puede cambiar en Ajustes → Color de la app (se guarda en
   `kg`/`reps` son el mejor peso de la serie y `pasos` solo existe en pirámides o unilaterales
   (`{ I: {kg, reps}, D: {kg, reps} }`).
 
+## Mejor entreno como referencia
+
+Al entrenar, la columna **Mejor** de cada serie muestra lo hecho en esa serie en el mejor entreno del ejercicio (en
+cualquier rutina): mayor kg; si empata, más reps; si empata, más volumen (el mismo criterio de la comparativa).
+Si hoy haces más series que ese día, las de más quedan vacías, sin sugerencia.
+
+## Fotos de los ejercicios
+
+Los 34 ejercicios del catálogo base traen 2 fotos (posición inicial y final) dentro de la app, así que se ven sin internet.
+Salen de [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (dominio público). `npm run imagenes` las descarga
+y las deja en WebP en `resources/ejercicios/`; el emparejamiento nombre → foto está en `scripts/imagenes.mjs`.
+La app las encuentra por el nombre del ejercicio (`imgSlug` y `FOTOS_BASE` en `src/index.html`).
+
+Al tocar la miniatura (editor de rutinas, entreno) se ve la foto en grande y se puede poner una propia desde la galería
+o la cámara; la propia tiene prioridad. Las fotos propias se reducen a 640 px y se guardan aparte (`kratos_fotos_v1`).
+
 ## Coach IA
 
 El Coach (Estadísticas → Coach IA) analiza tus entrenos con un modelo de lenguaje usando **tu propia clave de API**.
@@ -43,6 +59,7 @@ En el celular: abre el enlace, descarga `Kratos.apk` y ábrelo. La primera vez A
   suena la alarma de la propia app. Si el plugin no está, se usan avisos de Local Notifications.
 - `scripts/build.mjs` — empaqueta todo en `www/` (incluye las fuentes, funciona sin internet).
 - `scripts/icons.mjs` — genera el ícono y la pantalla de inicio desde `resources/logo-kratos.png`.
+- `scripts/imagenes.mjs` — descarga y optimiza las fotos del catálogo base en `resources/ejercicios/`.
 - `scripts/adaptar.mjs` — convierte una versión nueva del artifact de Claude.ai en `src/index.html`.
 - `.github/workflows/apk.yml` — en cada push a `main` compila el APK firmado y lo publica en Releases.
 
@@ -51,10 +68,10 @@ En el celular: abre el enlace, descarga `Kratos.apk` y ábrelo. La primera vez A
 Todo se guarda en el celular. En **Ajustes** (engranaje en Inicio) puedes **Exportar** e **Importar** un JSON con:
 
 ```json
-{ "ejercicios": [], "rutinas": [], "perfil": {}, "sesiones": [], "medidas": [], "analisis": [] }
+{ "ejercicios": [], "rutinas": [], "perfil": {}, "sesiones": [], "medidas": [], "analisis": [], "fotos": {} }
 ```
 
-Al importar se reemplazan solo las secciones que vienen en el archivo.
+`fotos` solo aparece si pusiste fotos propias a algún ejercicio. Al importar se reemplazan solo las secciones que vienen en el archivo.
 
 ## Firma del APK
 
