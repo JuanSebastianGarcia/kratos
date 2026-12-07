@@ -425,7 +425,20 @@ function ultimoEj(ejId){
   for (const s of S.sesiones) { const e = s.ejercicios.find(x => x.ejId === ejId); if (e && e.series.length) return e; }
   return null;
 }
-function ultimaVez(ejId){ const e = ultimoEj(ejId); return e ? e.series : null; }
+/* Mejor entreno de un ejercicio (en cualquier rutina), con el mismo criterio de la comparativa:
+   mayor kg; si empata, más reps con ese kg; si empata, más volumen. En un empate total gana el más reciente.
+   Devuelve { inicio, series } (las series efectivas de ese día, en orden) o null si no hay historial. */
+function mejorEj(ejId){
+  let mejor = null, rb = null;
+  for (const s of S.sesiones) {
+    const series = s.ejercicios.filter(x => x.ejId === ejId).reduce((t, x) => t.concat(x.series), []);
+    if (!series.length) continue;
+    const r = resumenEj(series);
+    if (!rb || r.kg > rb.kg + 0.01 || (Math.abs(r.kg - rb.kg) <= 0.01 && (r.reps > rb.reps || (r.reps === rb.reps && r.vol > rb.vol + 0.01)))) { mejor = { inicio: s.inicio, series: series }; rb = r; }
+  }
+  return mejor;
+}
+function mejorVez(ejId){ const m = mejorEj(ejId); return m ? m.series : null; }
 /* libras */
 const LB = 0.45359237;
 const aKg = (v, u) => u === 'lb' ? Math.round(v * LB * 1000) / 1000 : v;
@@ -677,16 +690,19 @@ function celdaActual(ex, s, p, l){
 }
 const celdaNueva = (h, b) => { const s = h || b; return { kg: '', reps: '', sugKg: s && s.kg !== '' && s.kg != null ? s.kg : '', sugReps: s && s.reps ? s.reps : '', hayPrev: !!h }; };
 function pasoNuevo(ex, h, b){ return ex.uni ? { I: celdaNueva(h('I'), b('I')), D: celdaNueva(h('D'), b('D')) } : celdaNueva(h(''), b('')); }
-// Serie nueva: guía = la serie k de la última vez; si no la hay, la serie anterior de hoy (o la última del historial).
+// Serie nueva: guía = la serie efectiva k del mejor entreno. Si ese entreno no tuvo serie k, la serie va vacía
+// (sin sugerencia): no se copia la serie anterior. Solo un ejercicio sin historial toma la serie anterior de hoy.
 function nuevaSerie(ex, k){
-  const hist = ultimaVez(ex.ejId), hs = hist ? hist[k] : null, ult = hist ? hist[hist.length - 1] : null;
-  const ant = ex.series.slice().reverse().find(z => !z.skip);
+  const hist = mejorVez(ex.ejId), hs = hist ? hist[k] : null;
+  const ant = hist ? null : ex.series.slice().reverse().find(z => !z.skip);
   const nP = hs ? (hs.pasos ? hs.pasos.length : 1) : (ant ? ant.pasos.length : 1);
   const pasos = [];
-  for (let p = 0; p < nP; p++) pasos.push(pasoNuevo(ex, l => celdaH(hs, p, l), l => ant ? celdaActual(ex, ant, p, l) : (celdaH(ult, p, l) || celdaH(ult, 0, l))));
+  for (let p = 0; p < nP; p++) pasos.push(pasoNuevo(ex, l => celdaH(hs, p, l), l => ant ? celdaActual(ex, ant, p, l) : null));
   return { pasos: pasos, done: false, descanso: null };
 }
 const serieVacia = ex => ({ pasos: [pasoNuevo(ex, () => null, () => null)], done: true, skip: true, descanso: null });
+// Línea bajo el nombre del ejercicio con la fecha del mejor entreno (vacía si no hay historial).
+function mejorTxt(ejId){ const m = mejorEj(ejId); return m ? '<span class="mut" style="font-size:12px">Referencia: mejor entreno, ' + esc(dstr(m.inicio)) + ' (' + esc(relDay(m.inicio)) + ')</span>' : ''; }
 const histIdx = (ex, r) => ex.series.slice(0, r).filter(z => !z.skip).length;
 function exNuevo(ejId, uni, descanso, grupo){
   const ue = ultimoEj(ejId);
@@ -732,8 +748,9 @@ function filasSerie(e, r, etiqueta, cur){
 }
 function addPaso(e, r){
   const ex = S.activo.ejercicios[e], s = ex.series[r], p = s.pasos.length;
-  const hist = ultimaVez(ex.ejId), hs = hist ? hist[histIdx(ex, r)] : null;
-  s.pasos.push(pasoNuevo(ex, l => celdaH(hs, p, l), l => celdaActual(ex, s, p - 1, l)));
+  const hist = mejorVez(ex.ejId), hs = hist ? hist[histIdx(ex, r)] : null;
+  // con historial, un peso que no hubo en el mejor entreno va vacío; sin historial se sugiere el peso anterior de hoy
+  s.pasos.push(pasoNuevo(ex, l => celdaH(hs, p, l), l => hist ? null : celdaActual(ex, s, p - 1, l)));
 }
 function vEntreno(){
   const a = S.activo;
@@ -749,13 +766,13 @@ function vEntreno(){
   if (!esBi) {
     const ex = a.ejercicios[a.idx];
     const rows = ex.series.map((s, r) => filasSerie(a.idx, r, '<span style="text-align:center;font-weight:700">' + (r+1) + '</span>', !!(abierta && abierta.r === r))).join('');
-    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span></div>' + segUnidad(a.idx) + '</div>' +
+    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span>' + mejorTxt(ex.ejId) + '</div>' + segUnidad(a.idx) + '</div>' +
       (abierta ? '<button class="btn ghost" style="height:46px;font-size:15px" data-a="abrirBiserie">' + I.link + ' Hacer biserie con otro ejercicio</button>' : '') +
-      '<div class="sets"><div class="srow head"><span style="text-align:center">Serie</span><span>Anterior</span><span style="text-align:center">' + ex.unidad + '</span><span style="text-align:center">Reps</span><span></span></div>' + rows + botonesSerie(ex.series.length > 1, 'serie') + '</div>';
+      '<div class="sets"><div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">' + ex.unidad + '</span><span style="text-align:center">Reps</span><span></span></div>' + rows + botonesSerie(ex.series.length > 1, 'serie') + '</div>';
   } else {
     const ultimo = a.ejercicios[m[m.length - 1]];
     cuerpo = '<div class="col" style="gap:8px"><div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:13px;flex:1">' + (abierta ? 'Ronda ' + (abierta.r + 1) + ' de ' + R : R + ' rondas hechas') + '</span>' + (abierta ? '<button class="tag" style="border:0;cursor:pointer" data-a="deshacerBiserie">Deshacer</button>' : '') + '</div>' +
-      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span><span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
+      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span><span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + mejorTxt(a.ejercicios[i].ejId) + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
       '<div class="item" style="font-size:13px;color:var(--tx2);padding:10px 12px">Haz ' + m.map(L).join(' y luego ') + ' sin descansar. El descanso (' + descTxt(ultimo.descanso) + ') arranca al terminar la ronda.</div>';
     for (let r = 0; r < R; r++) {
       const cur = abierta && abierta.r === r, done = m.every(i => { const s = a.ejercicios[i].series[r]; return !s || s.done; });
