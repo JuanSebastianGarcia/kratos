@@ -128,7 +128,20 @@ nav.tabs button.on{color:var(--acc);font-weight:600}
 .bubble.a{background:var(--s1);border:1px solid var(--line);max-width:95%}
 .note{font-size:13px;color:var(--mut);line-height:1.45}
 .loading{display:flex;align-items:center;justify-content:center;min-height:60vh;color:var(--mut)}
-input[type=date]{color-scheme:dark}
+input[type=date],input[type=time]{color-scheme:dark}
+/* historial de entrenos */
+.mes{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.hcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+button.hcard{width:100%;text-align:left;color:var(--tx)}
+.hdia{width:46px;flex-shrink:0;border-radius:12px;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;gap:1px}
+.hdia small{font-size:11px;color:var(--mut);font-weight:600}
+.hdia b{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px}
+.htab{width:100%;border-collapse:collapse;font-size:13px}
+.htab th{font-size:11px;color:var(--mut);font-weight:600;text-align:left;padding:4px 6px}
+.htab td{padding:7px 6px;border-top:1px solid var(--line)}
+.htab td.n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:14px}
+.htab .sin{height:36px;font-size:15px}
+.editado{font-size:11px;color:var(--warn);font-weight:600}
 @media (prefers-reduced-motion: no-preference){.sw::after{transition:transform .15s}}
 /* selector de color (Ajustes) */
 .accs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
@@ -161,6 +174,7 @@ const $layer = document.getElementById('layer');
 const DIAS = ['L','M','X','J','V','S','D'];
 const DIAS_LARGO = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESES_LARGO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const GRUPOS = ['Pecho','Espalda','Hombro','Bíceps','Tríceps','Pierna','Glúteo','Core','Otro'];
 const PARTES = [['cuello','Cuello'],['hombros','Hombros'],['pecho','Pecho'],['cintura','Cintura'],['cadera','Cadera'],['brazoIzq','Brazo izq.'],['brazoDer','Brazo der.'],['antebrazo','Antebrazo'],['musloIzq','Muslo izq.'],['musloDer','Muslo der.'],['pantorrilla','Pantorrilla']];
 const BASE_EJ = [
@@ -214,7 +228,7 @@ const I = {
 const S = { ejercicios: [], rutinas: [], perfil: { pesoMeta: null }, sesiones: [], medidas: [], analisis: [], activo: null, fotos: {} };
 const ui = { view: 'inicio', draft: null, picker: null, sheet: null, toast: null, statsPer: 8, statsEj: null,
   coach: { obj: ['Hipertrofia'], fuentes: { rutinas: true, pesos: true, descansos: true, medidas: true }, semanas: 8, run: null },
-  analisisId: null, chatBusy: false, medidaDraft: null, saveNote: '' };
+  analisisId: null, chatBusy: false, medidaDraft: null, saveNote: '', histRut: '', sesId: null, sesDesde: null, hed: null };
 
 /* ---------- almacenamiento (en el celular, con Capacitor Preferences) ---------- */
 const KN = window.KN;
@@ -430,7 +444,13 @@ function atras(){
   if (v === 'inicio' && ui.dia != null) { ui.dia = null; render(); return; }
   if (v === 'editor') { ui.draft = null; go('rutinas'); return; }
   if (v === 'previa') { const d = ui.previa ? ui.previa.desde : 'rutinas'; ui.previa = null; go(d); return; }
-  const padre = { medida: 'medidas', coach: 'stats', analisis: 'coach', ajustes: 'inicio', entreno: 'inicio', rutinas: 'inicio', medidas: 'inicio', stats: 'inicio' }[v];
+  if (v === 'sesionEdit') {
+    const salir = () => { ui.hed = null; go('sesion'); };
+    if (ui.hed && ui.hed.sucio) confirmar('¿Descartar cambios?', 'Lo que cambiaste en este entreno no se guarda.', 'Descartar', salir); else salir();
+    return;
+  }
+  if (v === 'sesion') { const d = ui.sesDesde; go(['historial','stats','inicio'].includes(d) ? d : 'historial'); return; }
+  const padre = { historial: 'stats', medida: 'medidas', coach: 'stats', analisis: 'coach', ajustes: 'inicio', entreno: 'inicio', rutinas: 'inicio', medidas: 'inicio', stats: 'inicio' }[v];
   if (padre) go(padre); else KN.minimize();
 }
 
@@ -531,6 +551,9 @@ function render(){
   else if (v === 'coach') html = vCoach();
   else if (v === 'analisis') html = vAnalisis();
   else if (v === 'ajustes') html = vAjustes();
+  else if (v === 'historial') html = vHistorial();
+  else if (v === 'sesion') html = vSesion();
+  else if (v === 'sesionEdit') html = vSesionEdit();
   const tabs = ['inicio','rutinas','medidas','stats'].includes(v);
   $root.innerHTML = '<main class="app' + (tabs ? '' : ' nonav') + '">' + html + '</main>' + (tabs ? navHtml(v) : '');
   renderLayer();
@@ -623,7 +646,8 @@ function vDiaPasado(d){
     }).join('');
     return '<div class="card"><div class="row between" style="align-items:flex-start"><div class="col" style="gap:6px"><span class="sec acc">Entreno de las ' + esc(hora) + '</span><span class="disp" style="font-size:24px">' + esc(s.nombre) + '</span></div><span class="tag">' + s.ejercicios.length + (s.ejercicios.length === 1 ? ' ejercicio' : ' ejercicios') + '</span></div>' +
       '<div class="grid3">' + stat('Duración', min, 'min') + stat('Volumen', fmt(volSesion(s), 0), 'kg') + stat('Series', nSeries(s), '') + '</div>' +
-      '<div class="col" style="gap:8px">' + (ejs || '<span class="note">No se registraron series.</span>') + '</div></div>';
+      '<div class="col" style="gap:8px">' + (ejs || '<span class="note">No se registraron series.</span>') + '</div>' +
+      '<button class="btn soft" style="color:var(--tx)" data-a="verSesion" data-id="' + esc(s.id) + '">Ver detalle y editar</button></div>';
   }).join('');
 }
 
@@ -1110,7 +1134,171 @@ function vStats(){
       (pts.length ? '<div class="row" style="align-items:baseline"><span class="disp" style="font-size:30px">' + fmt(pts[pts.length-1].y) + ' kg</span>' + (pts.length > 1 ? '<span style="font-size:13px;font-weight:600;color:' + (delta >= 0 ? 'var(--acc)' : 'var(--bad)') + '">' + (delta >= 0 ? '+' : '') + fmt(delta) + ' kg en el periodo</span>' : '') + '</div>' : '') + lineSvg(pts, 'Peso máximo por entreno en ' + ejName(ui.statsEj)) + '</div>' : '<p class="note">No hay entrenos en este periodo.</p>') +
     '<div class="card"><div class="row between"><span class="sec">Volumen semanal</span><span class="tx2" style="font-size:13px">toneladas, 8 semanas</span></div><div style="height:96px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end">' + bars + '</div></div>' +
     (prs.length ? '<div class="col" style="gap:8px"><span class="sec">Récords personales</span>' + prs.map(([id, v]) => '<div class="item" style="padding:10px 14px;border:0"><span style="flex:1;font-weight:600;font-size:14px">' + esc(ejName(id)) + '</span><span class="mut" style="font-size:12px">' + dstr(v.t) + '</span><span class="disp acc">' + fmt(v.kg) + ' × ' + v.reps + '</span></div>').join('') + '</div>' : '') +
-    '<div class="col" style="gap:8px"><span class="sec">Historial</span>' + S.sesiones.slice(0, 12).map(s => '<div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">' + esc(s.nombre) + '</span><span class="mut" style="font-size:13px">' + dstr(s.inicio) + ', ' + Math.round((s.fin - s.inicio)/60000) + ' min, ' + nSeries(s) + ' series</span></div><button class="ico" style="color:var(--mut)" data-a="borrarSesion" data-id="' + s.id + '" aria-label="Borrar entreno del ' + dstr(s.inicio) + '">' + I.trash + '</button></div>').join('') + '</div>';
+    '<div class="col" style="gap:8px"><div class="row between"><span class="sec">Historial</span><button class="acc" style="border:0;background:none;font-size:13px;font-weight:700;padding:2px 6px" data-a="go" data-v="historial">Ver todo (' + S.sesiones.length + ')</button></div>' + S.sesiones.slice(0, 12).map(s => '<button class="item" style="border:0;width:100%;text-align:left;color:var(--tx)" data-a="verSesion" data-id="' + esc(s.id) + '"><span class="col" style="gap:3px;flex:1;min-width:0"><span style="font-weight:600">' + esc(s.nombre) + '</span><span class="mut" style="font-size:13px">' + dstr(s.inicio) + ', ' + minSes(s) + ' min, ' + nSeries(s) + ' series</span></span><span style="color:var(--mut);display:flex">' + I.next + '</span></button>').join('') + '</div>';
+}
+
+/* ----- Historial de entrenos: lista, detalle y edición ----- */
+// ui.sesId = entreno abierto; ui.sesDesde = vista desde donde se abrió; ui.histRut = filtro por rutina ('' = todas);
+// ui.hed = borrador de la edición (copia; no se guarda hasta "Guardar cambios").
+const minSes = s => Math.max(0, Math.round((s.fin - s.inicio)/60000));
+const esUniP = p => !!(p && (p.I || p.D));
+// true si el ejercicio i comparte biserie con un vecino
+const esBiSes = (ejs, i) => { const g = ejs[i].grupo; return !!g && ((i > 0 && ejs[i-1].grupo === g) || (i < ejs.length - 1 && ejs[i+1].grupo === g)); };
+// Número (o letra si va en biserie) de cada ejercicio, como en el entreno.
+function etiquetasSes(ejs){
+  const r = []; let n = 0;
+  bloques({ ejercicios: ejs }).forEach(([a, b]) => { if (a === b) n++; for (let i = a; i <= b; i++) r[i] = a === b ? { t: String(n), bi: false } : { t: String.fromCharCode(65 + i - a), bi: true, primero: i === a }; });
+  return r;
+}
+function mejorSerieTxt(e){ const r = resumenEj(e.series), u = e.unidad === 'lb' ? 'lb' : 'kg'; return fmt(deKg(r.kg, u)) + ' × ' + r.reps + (u === 'lb' ? ' lb' : ''); }
+function fechaLarga(t){
+  const d = new Date(t);
+  return DIAS_LARGO[dow(d)] + ', ' + d.getDate() + ' de ' + MESES_LARGO[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' de ' + d.getFullYear() : '') + ' · ' + d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+}
+const numBadge = et => '<span class="num"' + (et.bi ? ' style="background:var(--acc);color:var(--acc-tx)"' : '') + '>' + et.t + '</span>';
+function vHistorial(){
+  const head = '<div class="row between" style="margin:-12px -8px 0"><button class="ico" data-a="atras" aria-label="Volver">' + I.back + '</button><span style="font-weight:600">Historial</span><span style="width:44px"></span></div>';
+  if (!S.sesiones.length) return head + '<div class="empty">Aún no hay entrenos registrados.</div>';
+  const conSes = S.rutinas.filter(r => S.sesiones.some(s => s.rutinaId === r.id));
+  if (ui.histRut && !conSes.some(r => r.id === ui.histRut)) ui.histRut = '';
+  const lista = ui.histRut ? S.sesiones.filter(s => s.rutinaId === ui.histRut) : S.sesiones;
+  const filtro = '<select class="field" style="height:44px;font-size:14px;font-weight:600" data-ch="histRut" aria-label="Filtrar por rutina"><option value="">Todas las rutinas</option>' + conSes.map(r => '<option value="' + esc(r.id) + '"' + (r.id === ui.histRut ? ' selected' : '') + '>' + esc(r.nombre) + '</option>').join('') + '</select>';
+  // por mes, el más reciente arriba (S.sesiones ya va ordenado)
+  const meses = [];
+  lista.forEach(s => { const d = new Date(s.inicio), k = d.getFullYear() * 12 + d.getMonth(); let g = meses[meses.length - 1]; if (!g || g.k !== k) meses.push(g = { k: k, d: d, ses: [] }); g.ses.push(s); });
+  const card = s => {
+    const d = new Date(s.inicio);
+    const ejs = s.ejercicios.map((e, i) => '<span class="row between" style="gap:8px;align-items:baseline"><span class="tx2" style="min-width:0"><span class="acc" style="font-weight:700">' + (i+1) + '</span> ' + esc(e.nombre || ejName(e.ejId)) + (esBiSes(s.ejercicios, i) ? ' <span class="tag" style="font-size:10px;padding:1px 6px">Biserie</span>' : '') + '</span><span class="disp" style="font-size:13px;flex-shrink:0">' + mejorSerieTxt(e) + '</span></span>').join('');
+    return '<button class="hcard" data-a="verSesion" data-id="' + esc(s.id) + '"><span class="hdia"><small>' + DIAS_LARGO[dow(d)].slice(0, 3).toUpperCase() + '</small><b>' + d.getDate() + '</b></span>' +
+      '<span class="col" style="gap:8px;flex:1;min-width:0"><span class="row between" style="align-items:baseline"><span class="disp" style="font-size:17px;min-width:0">' + esc(s.nombre) + '</span><span class="mut" style="font-size:12px;flex-shrink:0">' + minSes(s) + ' min</span></span>' +
+      '<span class="col" style="gap:4px;font-size:13px">' + ejs + '</span>' + (s.editado ? '<span class="editado">Editado el ' + dstr(s.editado) + '</span>' : '') + '</span></button>';
+  };
+  return head + filtro + meses.map(g => '<span class="mes">' + MESES_LARGO[g.d.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + g.d.getFullYear() + ' · ' + g.ses.length + (g.ses.length === 1 ? ' entreno' : ' entrenos') + '</span>' + g.ses.map(card).join('')).join('');
+}
+// Filas de la tabla del detalle. Pirámide: "70 → 60"; unilateral: una fila por lado.
+function filasDetalle(e){
+  const u = e.unidad === 'lb' ? 'lb' : 'kg', kg = c => fmt(deKg((c && c.kg) || 0, u)), rp = c => (c && c.reps) || 0;
+  const fila = (lbl, cs, desc) => '<tr><td style="white-space:nowrap">' + lbl + '</td><td class="n">' + cs.map(kg).join(' → ') + '</td><td class="n">' + cs.map(rp).join(' → ') + '</td><td class="mut" style="text-align:right">' + desc + '</td></tr>';
+  return e.series.map((x, i) => {
+    const d = x.descanso ? mmss(x.descanso) : '—';
+    if (x.pasos && x.pasos.some(esUniP)) return fila((i+1) + ' Izq.', x.pasos.map(p => p.I), '') + fila('Der.', x.pasos.map(p => p.D), d);
+    return fila(i+1, x.pasos || [x], d);
+  }).join('');
+}
+function vSesion(){
+  const s = S.sesiones.find(x => x.id === ui.sesId);
+  if (!s) { ui.view = 'historial'; return vHistorial(); }
+  const stat = (l, v, u) => '<div class="stat"><span class="mut" style="font-size:12px">' + l + '</span><b>' + v + (u ? '<small> ' + u + '</small>' : '') + '</b></div>';
+  const thead = '<thead><tr><th>Serie</th><th>Peso</th><th>Reps</th><th style="text-align:right">Descanso</th></tr></thead>';
+  const ets = etiquetasSes(s.ejercicios);
+  const cards = bloques(s).map(([a, b]) => {
+    let h = '';
+    for (let i = a; i <= b; i++) {
+      const e = s.ejercicios[i], et = ets[i];
+      h += '<div class="row" style="gap:10px">' + numBadge(et) + '<span class="disp" style="font-size:17px;flex:1;min-width:0">' + esc(e.nombre || ejName(e.ejId)) + '</span>' + (et.primero ? '<span class="tag acc">Biserie</span>' : '') + '<span class="tag">' + (e.unidad === 'lb' ? 'lb' : 'kg') + '</span></div>' +
+        '<table class="htab">' + (i === a ? thead : '') + '<tbody>' + filasDetalle(e) + '</tbody></table>';
+    }
+    return '<div class="card" style="gap:8px">' + h + '</div>';
+  }).join('');
+  return '<div class="row between" style="margin:-12px -8px 0"><button class="ico" data-a="atras" aria-label="Volver">' + I.back + '</button><span style="font-weight:600">Entreno</span><button class="pill out" style="height:36px;font-size:13px;margin-right:8px" data-a="editarSesion">Editar</button></div>' +
+    '<div class="col" style="gap:4px"><span class="mut" style="font-size:13px">' + esc(fechaLarga(s.inicio)) + '</span><h2>' + esc(s.nombre) + '</h2>' + (s.editado ? '<span class="editado">Editado el ' + dstr(s.editado) + '</span>' : '') + '</div>' +
+    '<div class="grid3">' + stat('Duración', minSes(s), 'min') + stat('Volumen', fmt(volSesion(s), 0), 'kg') + stat('Series', nSeries(s), '') + '</div>' +
+    (cards || '<p class="note">No se registraron series.</p>');
+}
+/* Borrador de edición. Cada celda guarda el texto que se muestra (en la unidad del ejercicio) y el valor original
+   en kg (k0), para que una celda que no se tocó no cambie por redondeos al pasar de lb a kg. */
+const txtKg = (k, u) => String(Math.round(deKg(k || 0, u) * 100) / 100).replace('.', ',');
+function celdaBorr(c, u){ const t = txtKg(c && c.kg, u); return { kg: t, reps: c && c.reps ? String(c.reps) : '', k0: (c && c.kg) || 0, t0: t, u0: u }; }
+function serieVaciaBorr(e){ const c = () => ({ kg: '', reps: '', k0: 0, t0: null, u0: e.unidad }); return { descanso: null, pasos: [e.uni ? { I: c(), D: c() } : c()] }; }
+function borradorDeSesion(s){
+  const d = new Date(s.inicio), p2 = n => String(n).padStart(2, '0');
+  const fecha = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()), hora = p2(d.getHours()) + ':' + p2(d.getMinutes());
+  return { id: s.id, fecha: fecha, hora: hora, f0: fecha, h0: hora, sucio: false,
+    ejercicios: s.ejercicios.map(e => {
+      const u = e.unidad === 'lb' ? 'lb' : 'kg';
+      return { ejId: e.ejId, nombre: e.nombre || ejName(e.ejId), grupo: e.grupo || null, unidad: u, uni: !!e.uni || e.series.some(x => (x.pasos || []).some(esUniP)),
+        series: e.series.map(x => ({ descanso: x.descanso == null ? null : x.descanso, pasos: (x.pasos || [x]).map(p => esUniP(p) ? { I: celdaBorr(p.I, u), D: celdaBorr(p.D, u) } : celdaBorr(p, u)) })) };
+    }) };
+}
+// Pasa el borrador al formato guardado (igual que serieGuardada). Devuelve { ses } o { error }. Función pura.
+function sesionDeBorrador(d, orig, ahora){
+  let inicio = orig.inicio;
+  if (d.fecha !== d.f0 || d.hora !== d.h0) {
+    const f = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.fecha || ''), h = /^(\d{1,2}):(\d{2})/.exec(d.hora || '');
+    if (!f || !h) return { error: 'Elige la fecha y la hora del entreno.' };
+    inicio = new Date(+f[1], +f[2] - 1, +f[3], +h[1], +h[2]).getTime();
+    if (isNaN(inicio)) return { error: 'Elige la fecha y la hora del entreno.' };
+    if (inicio > ahora) return { error: 'La fecha y hora no pueden ser en el futuro.' };
+  }
+  const ejercicios = [];
+  for (const e of d.ejercicios) {
+    const series = [];
+    for (let i = 0; i < e.series.length; i++) {
+      const z = e.series[i], cs = z.pasos.reduce((t, p) => t.concat(esUniP(p) ? [p.I, p.D] : [p]), []);
+      if (cs.every(c => !String(c.kg).trim() && !String(c.reps).trim())) continue; // serie vacía: se ignora
+      let err = '';
+      const cel = c => {
+        const t = String(c.kg).trim(), k = t ? num(t) : 0, r = num(c.reps);
+        if (isNaN(k) || k < 0) err = err || 'el peso debe ser un número de 0 o más';
+        else if (isNaN(r) || r <= 0) err = err || 'las repeticiones deben ser mayores que 0';
+        return { kg: t === c.t0 && e.unidad === c.u0 ? c.k0 : aKg(k, e.unidad), reps: isNaN(r) ? 0 : r };
+      };
+      const pasos = z.pasos.map(p => esUniP(p) ? { I: cel(p.I), D: cel(p.D) } : cel(p));
+      if (err) return { error: e.nombre + ', serie ' + (i + 1) + ': ' + err + '.' };
+      const top = celdasG({ pasos: pasos }).reduce((b, c) => !b || c.kg > b.kg || (c.kg === b.kg && c.reps > b.reps) ? c : b, null);
+      const o = { kg: top.kg, reps: top.reps, descanso: z.descanso };
+      if (pasos.length > 1 || pasos.some(esUniP)) o.pasos = pasos;
+      series.push(o);
+    }
+    if (series.length) ejercicios.push({ ejId: e.ejId, nombre: e.nombre, grupo: e.grupo || null, unidad: e.unidad, uni: !!e.uni, series: series });
+  }
+  if (!ejercicios.length) return { error: 'El entreno quedó sin series. Agrega al menos una o borra el entreno.' };
+  normalizarGrupos(ejercicios);
+  return { ses: Object.assign({}, orig, { inicio: inicio, fin: orig.fin + (inicio - orig.inicio), ejercicios: ejercicios, editado: ahora }) };
+}
+function vSesionEdit(){
+  const d = ui.hed;
+  if (!d) { ui.view = 'sesion'; return vSesion(); }
+  const ets = etiquetasSes(d.ejercicios);
+  const cards = d.ejercicios.map((e, ei) => {
+    const useg = '<span class="useg" role="group" aria-label="Unidad de peso">' + ['kg','lb'].map(x => '<button class="' + (e.unidad === x ? 'on' : '') + '" data-a="hedUnidad" data-e="' + ei + '" data-u="' + x + '" aria-pressed="' + (e.unidad === x) + '">' + x + '</button>').join('') + '</span>';
+    const inp = (c, f, at, aria) => '<input class="sin" inputmode="' + (f === 'kg' ? 'decimal' : 'numeric') + '" data-in="hset" ' + at + ' data-f="' + f + '" value="' + esc(c[f]) + '" aria-label="' + esc(aria) + '">';
+    let filas = '';
+    e.series.forEach((z, si) => {
+      const rows = [];
+      z.pasos.forEach((p, pi) => { if (esUniP(p)) { rows.push([p.I, pi, 'I', 'Izq.']); rows.push([p.D, pi, 'D', 'Der.']); } else rows.push([p, pi, '', '']); });
+      rows.forEach(([c, pi, l, lado], ri) => {
+        const at = 'data-e="' + ei + '" data-i="' + si + '" data-p="' + pi + '"' + (l ? ' data-l="' + l + '"' : '');
+        const desc = 'serie ' + (si + 1) + (lado ? ', lado ' + (l === 'I' ? 'izquierdo' : 'derecho') : '') + (z.pasos.length > 1 ? ', peso ' + (pi + 1) : '');
+        filas += '<tr><td style="white-space:nowrap">' + (ri === 0 ? (si + 1) + (lado ? ' ' : '') : '') + lado + '</td><td>' + inp(c, 'kg', at, 'Peso en ' + e.unidad + ', ' + desc) + '</td><td>' + inp(c, 'reps', at, 'Repeticiones, ' + desc) + '</td>' +
+          '<td style="width:40px">' + (ri === 0 ? '<button class="ico" style="width:36px;height:36px;color:var(--mut)" data-a="hedDelSerie" data-e="' + ei + '" data-i="' + si + '" aria-label="Quitar serie ' + (si + 1) + '">' + I.trash + '</button>' : '') + '</td></tr>';
+      });
+    });
+    return '<div class="card" style="gap:8px"><div class="row" style="gap:10px">' + numBadge(ets[ei]) + '<span class="disp" style="font-size:17px;flex:1;min-width:0">' + esc(e.nombre) + '</span>' + useg + '</div>' +
+      (e.series.length ? '<table class="htab"><thead><tr><th>Serie</th><th style="text-align:center">' + e.unidad + '</th><th style="text-align:center">Reps</th><th></th></tr></thead><tbody>' + filas + '</tbody></table>'
+        : '<span class="note">Sin series. Si no le agregas ninguna, este ejercicio no se guarda.</span>') +
+      '<div class="row" style="gap:8px">' + (ets[ei].primero ? '<span class="tag acc">Biserie</span>' : '') + '<button class="tag" style="border:0" data-a="hedAddSerie" data-e="' + ei + '">+ Añadir serie</button><button class="tag" style="border:0;color:var(--bad)" data-a="hedQuitarEj" data-e="' + ei + '">Quitar ejercicio</button></div></div>';
+  }).join('');
+  return '<div class="row between" style="margin:-12px -8px 0"><button class="ico" data-a="atras" aria-label="Descartar cambios">' + I.x + '</button><span style="font-weight:600">Editar entreno</span><span style="width:44px"></span></div>' +
+    '<div class="grid2"><label class="col" style="gap:6px"><span class="sec">Fecha</span><input type="date" class="field" data-in="hed" data-f="fecha" value="' + esc(d.fecha) + '" max="' + todayISO() + '"></label><label class="col" style="gap:6px"><span class="sec">Hora</span><input type="time" class="field" data-in="hed" data-f="hora" value="' + esc(d.hora) + '"></label></div>' +
+    cards +
+    '<button class="btn dash" data-a="hedAddEj">' + I.plus + 'Añadir ejercicio</button>' +
+    '<button class="btn soft" style="color:var(--bad);font-size:15px" data-a="hedBorrar">' + I.trash + 'Borrar este entreno</button>' +
+    '<div class="bar"><div class="in"><button class="btn" data-a="hedGuardar">Guardar cambios</button></div></div>';
+}
+function hedAddEj(ejId){
+  const d = ui.hed; if (!d) return;
+  const ult = ultimoEj(ejId), e = { ejId: ejId, nombre: ejName(ejId), grupo: null, unidad: ult && ult.unidad === 'lb' ? 'lb' : 'kg', uni: !!(ult && ult.uni), series: [] };
+  e.series.push(serieVaciaBorr(e)); d.ejercicios.push(e); d.sucio = true; render();
+}
+function guardarEdicion(){
+  const d = ui.hed, k = d ? S.sesiones.findIndex(s => s.id === d.id) : -1;
+  if (k === -1) { ui.hed = null; go('historial'); return; }
+  if (!d.sucio) { ui.hed = null; go('sesion'); return; }
+  const r = sesionDeBorrador(d, S.sesiones[k], Date.now());
+  if (r.error) { toast(r.error); return; }
+  S.sesiones[k] = r.ses; S.sesiones.sort((a, b) => b.inicio - a.inicio); persist();
+  ui.hed = null; toast('Entreno actualizado.'); go('sesion');
 }
 
 /* ----- Medidas ----- */
@@ -1666,8 +1854,8 @@ const A = {
   separar: el => { const it = ui.draft.items, i = +el.dataset.i, [st, en] = bloqueDe(it, i); const ng = uid(); for (let k = i + 1; k <= en; k++) it[k].grupo = ng; normalizarGrupos(it); render(); },
   abrirPicker: () => { ui.picker = { q: '', nombre: '', grupo: 'Pecho' }; renderLayer(); },
   cerrarPicker: () => { ui.picker = null; renderLayer(); },
-  elegirEj: el => { if (ui.picker && ui.picker.modo === 'bis') { ui.picker = null; unirBiserie(null, el.dataset.id); return; } ui.draft.items.push({ ejId: el.dataset.id, descanso: 90, unilateral: false }); ui.picker = null; render(); },
-  crearEj: () => { const n = (ui.picker.nombre || '').trim(); if (!n) { toast('Escribe el nombre del ejercicio.'); return; } const e = { id: uid(), nombre: n, grupo: ui.picker.grupo || 'Pecho' }; S.ejercicios.push(e); saveConfig(); if (ui.picker.modo === 'bis') { ui.picker = null; unirBiserie(null, e.id); return; } ui.draft.items.push({ ejId: e.id, descanso: 90, unilateral: false }); ui.picker = null; render(); },
+  elegirEj: el => { if (ui.picker && ui.picker.modo === 'hist') { ui.picker = null; hedAddEj(el.dataset.id); return; } if (ui.picker && ui.picker.modo === 'bis') { ui.picker = null; unirBiserie(null, el.dataset.id); return; } ui.draft.items.push({ ejId: el.dataset.id, descanso: 90, unilateral: false }); ui.picker = null; render(); },
+  crearEj: () => { const n = (ui.picker.nombre || '').trim(); if (!n) { toast('Escribe el nombre del ejercicio.'); return; } const e = { id: uid(), nombre: n, grupo: ui.picker.grupo || 'Pecho' }; S.ejercicios.push(e); saveConfig(); if (ui.picker.modo === 'hist') { ui.picker = null; hedAddEj(e.id); return; } if (ui.picker.modo === 'bis') { ui.picker = null; unirBiserie(null, e.id); return; } ui.draft.items.push({ ejId: e.id, descanso: 90, unilateral: false }); ui.picker = null; render(); },
   guardarRutina: () => {
     const d = ui.draft; d.nombre = (d.nombre || '').trim();
     if (!d.nombre) { toast('Ponle un nombre a la rutina.'); return; }
@@ -1717,7 +1905,16 @@ const A = {
   descartarEntreno: () => confirmar('¿Descartar entreno?', 'Se pierden todas las series de este entreno.', 'Descartar', () => { descartarActivo(); go('inicio'); }),
   cerrarSheet: () => { ui.sheet = null; renderLayer(); },
   confirmarSi: () => { const fn = ui.sheet.fn; ui.sheet = null; fn(); renderLayer(); },
-  borrarSesion: el => confirmar('¿Borrar entreno?', 'Se quita del historial y de las estadísticas.', 'Borrar', () => { const id = el.dataset.id; S.sesiones = S.sesiones.filter(s => s.id !== id); persist(); render(); }),
+  atras: () => atras(),
+  verSesion: el => { ui.sesId = el.dataset.id; if (ui.view !== 'sesion') ui.sesDesde = ui.view; go('sesion'); },
+  editarSesion: () => { const s = S.sesiones.find(x => x.id === ui.sesId); if (!s) return; ui.hed = borradorDeSesion(s); go('sesionEdit'); },
+  hedUnidad: el => { const e = ui.hed.ejercicios[+el.dataset.e], u = el.dataset.u === 'lb' ? 'lb' : 'kg'; if (e.unidad === u) return; e.unidad = u; ui.hed.sucio = true; render(); },
+  hedDelSerie: el => { ui.hed.ejercicios[+el.dataset.e].series.splice(+el.dataset.i, 1); ui.hed.sucio = true; render(); },
+  hedAddSerie: el => { const e = ui.hed.ejercicios[+el.dataset.e], ult = e.series[e.series.length - 1]; e.series.push(ult ? { descanso: null, pasos: JSON.parse(JSON.stringify(ult.pasos)) } : serieVaciaBorr(e)); ui.hed.sucio = true; render(); },
+  hedQuitarEj: el => { const d = ui.hed; d.ejercicios.splice(+el.dataset.e, 1); normalizarGrupos(d.ejercicios); d.sucio = true; render(); },
+  hedAddEj: () => { ui.picker = { q: '', nombre: '', grupo: 'Pecho', modo: 'hist' }; renderLayer(); },
+  hedBorrar: () => confirmar('¿Borrar entreno?', 'Se quita del historial y de las estadísticas.', 'Borrar', () => { const id = ui.hed && ui.hed.id; S.sesiones = S.sesiones.filter(s => s.id !== id); persist(); ui.hed = null; ui.sesId = null; toast('Entreno borrado.'); go('historial'); }),
+  hedGuardar: () => guardarEdicion(),
   statsPer: el => { ui.statsPer = +el.dataset.p; render(); },
   nuevaMedida: () => { ui.medidaDraft = { fecha: todayISO(), peso: '', grasa: '', partes: {} }; go('medida'); },
   guardarMedida: () => {
@@ -1761,6 +1958,8 @@ document.addEventListener('input', e => {
   else if (k === 'pickerQ') { ui.picker.q = el.value; const pos = el.selectionStart; renderLayer(); const n = document.querySelector('[data-in="pickerQ"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
   else if (k === 'nuevoEjNombre') ui.picker.nombre = el.value;
   else if (k === 'set') { const x = S.activo.ejercicios[+el.dataset.e].series[+el.dataset.i].pasos[+el.dataset.p]; const c = el.dataset.l ? x[el.dataset.l] : x; c[el.dataset.f] = el.value; saveActivo(true); }
+  else if (k === 'hset') { const p = ui.hed.ejercicios[+el.dataset.e].series[+el.dataset.i].pasos[+el.dataset.p]; (el.dataset.l ? p[el.dataset.l] : p)[el.dataset.f] = el.value; ui.hed.sucio = true; }
+  else if (k === 'hed') { ui.hed[el.dataset.f] = el.value; ui.hed.sucio = true; }
   else if (k === 'md') { const f = el.dataset.f; if (f.startsWith('p_')) ui.medidaDraft.partes[f.slice(2)] = el.value; else ui.medidaDraft[f] = el.value; }
 });
 document.addEventListener('change', e => {
@@ -1768,6 +1967,7 @@ document.addEventListener('change', e => {
   if (k === 'item') ui.draft.items[+el.dataset.i][el.dataset.f] = +el.value;
   else if (k === 'nuevoEjGrupo') ui.picker.grupo = el.value;
   else if (k === 'statsEj') { ui.statsEj = el.value; render(); }
+  else if (k === 'histRut') { ui.histRut = el.value; render(); }
   else if (k === 'coachSem') { ui.coach.semanas = +el.value; render(); }
 });
 boot();
