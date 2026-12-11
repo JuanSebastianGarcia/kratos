@@ -27,6 +27,7 @@
     <a href="#historial">Propuesta 1 · Historial de entrenos</a>
     <a href="#campos">Propuesta 2 · Campos de peso y reps</a>
     <a href="#referencia">Propuesta 3 · Mejor entreno o anterior</a>
+    <a href="#historial2">Propuesta 4 · Historial como sección propia</a>
   </nav>
 </header>
 
@@ -147,7 +148,7 @@
 <!-- ===================================================================== -->
 <section class="bloque" id="historial">
   <header>
-    <span class="estado nuevo">Aprobada · implementada</span>
+    <span class="estado nuevo">Implementada en 1.0.8 · la reemplaza la propuesta 4</span>
     <h2>1 · Historial de entrenos</h2>
     <p>Una pantalla con todos los entrenos guardados. Cada tarjeta muestra el día, la ruta de ejercicios en el orden en que se hicieron y la mejor serie de cada uno. Al tocarla se abre el detalle con todas las series, y desde ahí se puede editar.</p>
   </header>
@@ -416,6 +417,170 @@
       <li><b>“Anterior” = última vez de la misma rutina.</b> Si el entreno no viene de una rutina, “Anterior” usa la última vez que hiciste ese ejercicio.</li>
       <li><b>Arranca en “Mejor”</b> cada entreno. Alternativa: recordar la última opción que usaste.</li>
       <li><b>Un selector para todo el entreno</b>, no uno por ejercicio.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section class="bloque" id="historial2">
+  <header>
+    <span class="estado nuevo">Aprobada · implementada en 1.0.9</span>
+    <h2>4 · Historial como sección propia, con filtros</h2>
+    <p>El historial pasa a tener su propia pestaña en la barra de abajo. Arriba tiene tres filtros que se combinan: <b>fecha</b>, <b>rutina</b> y <b>ejercicio</b>. Sin filtro de ejercicio se ven los entrenos completos. Al elegir un ejercicio, la lista cambia para mostrar solo ese ejercicio en cada entreno, con su progreso. También hay una vista de calendario. El detalle y la edición de un entreno quedan como en la 1.0.8.</p>
+  </header>
+  <div class="fila">
+
+    <!-- A: pestaña Historial, lista sin filtros -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Historial</h1><div class="seg" style="grid-template-columns:1fr 1fr;width:170px"><button class="on">Lista</button><button>Calendario</button></div></div>
+        <div class="fgrid"><button class="fsel"><small>Fecha</small><b>Todo</b></button><button class="fsel"><small>Rutina</small><b>Todas</b></button><button class="fsel"><small>Ejercicio</small><b>Todos</b></button></div>
+        <div class="grid3"><div class="stat"><span class="mut" style="font-size:12px">Entrenos</span><b>43</b></div><div class="stat"><span class="mut" style="font-size:12px">Volumen</span><b>312<small> t</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Duración prom.</span><b>62<small> min</small></b></div></div>
+        <span class="mes">Diciembre 2026 · 4 entrenos</span>
+        <div class="hcard"><div class="hdia"><small>MIÉ</small><b>9</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Espalda y bíceps</span><span class="mut" style="font-size:12px">58 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Dominadas</span><span class="disp" style="font-size:13px">0 × 10</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Remo con barra</span><span class="disp" style="font-size:13px">70 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">3</span> Jalón al pecho</span><span class="disp" style="font-size:13px">65 × 10</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">4</span> Curl con barra</span><span class="disp" style="font-size:13px">35 × 10</span></div>
+          </div></div></div>
+        <div class="hcard"><div class="hdia"><small>LUN</small><b>7</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Pecho y tríceps</span><span class="mut" style="font-size:12px">64 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Press de banca</span><span class="disp" style="font-size:13px">77,5 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Press inclinado mancuernas</span><span class="disp" style="font-size:13px">30 × 9</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">3</span> Aperturas con mancuernas</span><span class="disp" style="font-size:13px">16 × 12</span></div>
+          </div></div></div>
+      </main></div>
+      <nav class="tabs t5"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button class="on marca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Pestaña Historial</b><span>Quinta pestaña en la barra. Arriba, los tres filtros, siempre visibles y del mismo ancho; debajo, el resumen de lo filtrado y los entrenos por mes. Tocar un entreno abre el detalle (con Editar), como hoy.</span></figcaption>
+    </figure>
+
+    <!-- B: hoja de fecha -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app" style="filter:brightness(.45)">
+        <div class="row between"><h1>Historial</h1></div>
+        <div class="fgrid"><button class="fsel"><small>Fecha</small><b>Todo</b></button><button class="fsel"><small>Rutina</small><b>Todas</b></button><button class="fsel"><small>Ejercicio</small><b>Todos</b></button></div>
+        <div class="hcard" style="height:160px"></div><div class="hcard" style="height:160px"></div>
+      </main></div>
+      <div class="scrim"><div class="sheet">
+        <div class="row between"><span class="disp" style="font-size:22px">Fecha</span><button class="ico" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="grid2" style="gap:8px">
+          <button class="opc">Esta semana</button><button class="opc">Este mes</button>
+          <button class="opc">Último mes</button><button class="opc on">Últimos 3 meses</button>
+          <button class="opc">Este año</button><button class="opc">Todo</button>
+        </div>
+        <span class="sec" style="margin-top:4px">O un rango de fechas</span>
+        <div class="grid2"><label class="col" style="gap:6px"><span class="mut" style="font-size:12px">Desde</span><input type="date" class="field" value="2026-09-11"></label><label class="col" style="gap:6px"><span class="mut" style="font-size:12px">Hasta</span><input type="date" class="field" value="2026-12-11"></label></div>
+        <button class="btn">Ver 38 entrenos</button>
+        <button class="btn soft">Quitar filtro de fecha</button>
+      </div></div>
+      </div>
+      <figcaption><b>Filtro de fecha</b><span>Rangos rápidos o un rango propio con dos fechas. El botón dice cuántos entrenos van a salir antes de aplicar.</span></figcaption>
+    </figure>
+
+    <!-- C: hoja de ejercicio -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app" style="filter:brightness(.45)">
+        <div class="row between"><h1>Historial</h1></div>
+        <div class="hcard" style="height:160px"></div>
+      </main></div>
+      <div class="scrim"><div class="sheet" style="max-height:88%">
+        <div class="row between"><span class="disp" style="font-size:22px">Ejercicio</span><button class="ico" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="row" style="gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:46px;color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="font-size:15px">Buscar ejercicio</span></div>
+        <div class="fbar" style="margin:0 -20px"><button class="fbtn on">Todos</button><button class="fbtn">Pecho</button><button class="fbtn">Espalda</button><button class="fbtn">Pierna</button><button class="fbtn">Hombro</button><button class="fbtn">Bíceps</button></div>
+        <span class="sec">Los que más haces</span>
+        <div class="item"><div class="col" style="gap:2px;flex:1"><span style="font-weight:600">Press de banca</span><span class="mut" style="font-size:12px">18 veces · última: 7 dic</span></div><span class="chk on" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+        <div class="item"><div class="col" style="gap:2px;flex:1"><span style="font-weight:600">Sentadilla</span><span class="mut" style="font-size:12px">14 veces · última: 5 dic</span></div></div>
+        <div class="item"><div class="col" style="gap:2px;flex:1"><span style="font-weight:600">Remo con barra</span><span class="mut" style="font-size:12px">13 veces · última: 9 dic</span></div></div>
+        <div class="item"><div class="col" style="gap:2px;flex:1"><span style="font-weight:600">Press inclinado con mancuernas</span><span class="mut" style="font-size:12px">12 veces · última: 7 dic</span></div></div>
+      </div></div>
+      </div>
+      <figcaption><b>Filtro de ejercicio</b><span>Buscador y grupos musculares. Solo aparecen ejercicios que ya hiciste, ordenados por cuántas veces, con la última fecha.</span></figcaption>
+    </figure>
+
+    <!-- D: filtrado por ejercicio -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Historial</h1><div class="seg" style="grid-template-columns:1fr 1fr;width:170px"><button class="on">Lista</button><button>Calendario</button></div></div>
+        <div class="fgrid"><button class="fsel on"><small>Fecha</small><b>3 meses</b></button><button class="fsel"><small>Rutina</small><b>Todas</b></button><button class="fsel on"><small>Ejercicio</small><b>Press de banca</b></button></div>
+        <div class="row between" style="margin-top:-8px"><span class="mut" style="font-size:12px">11 entrenos con Press de banca</span><span class="acc" style="font-size:13px;font-weight:700">Quitar filtros</span></div>
+        <div class="card marca" style="gap:10px">
+          <div class="row between"><span class="sec">Press de banca · 11 veces</span><span class="mut" style="font-size:12px">peso máximo</span></div>
+          <div class="row" style="align-items:baseline;gap:10px"><span class="disp" style="font-size:28px">80 × 8</span><span style="font-size:13px;font-weight:600;color:var(--ok)">+7,5 kg desde sep</span></div>
+          <svg viewBox="0 0 300 70" width="100%" height="70"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="5,60 35,58 65,52 95,52 125,44 155,40 185,34 215,26 245,22 270,30 295,28"/><circle cx="245" cy="22" r="4" fill="var(--ok)"/></svg>
+          <div class="grid3"><div class="stat" style="background:var(--s2);padding:10px"><span class="mut" style="font-size:11px">1RM est.</span><b style="font-size:18px">101<small> kg</small></b></div><div class="stat" style="background:var(--s2);padding:10px"><span class="mut" style="font-size:11px">Series</span><b style="font-size:18px">41</b></div><div class="stat" style="background:var(--s2);padding:10px"><span class="mut" style="font-size:11px">Volumen</span><b style="font-size:18px">25,6<small> t</small></b></div></div>
+        </div>
+        <span class="mes">Diciembre 2026</span>
+        <div class="exrow"><div class="hdia"><small>LUN</small><b>7</b></div><div class="col" style="gap:4px;flex:1;min-width:0"><span class="mut" style="font-size:12px">Pecho y tríceps</span><span style="font-size:14px;font-weight:600">77,5×8 · 77,5×8 · 75×7 · 70×8→60×10</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="exrow"><div class="hdia"><small>JUE</small><b>3</b></div><div class="col" style="gap:4px;flex:1;min-width:0"><span class="mut" style="font-size:12px">Pecho y tríceps</span><span style="font-size:14px;font-weight:600">80×7 · 77,5×8 · 75×8</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        <span class="mes">Noviembre 2026</span>
+        <div class="exrow" style="border-color:var(--ok)"><div class="hdia"><small>JUE</small><b>26</b></div><div class="col" style="gap:4px;flex:1;min-width:0"><span class="row" style="gap:6px"><span class="mut" style="font-size:12px">Pecho y tríceps</span><span class="rec">Récord</span></span><span style="font-size:14px;font-weight:600">80×8 · 80×7 · 75×8 · 70×10</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="exrow"><div class="hdia"><small>LUN</small><b>23</b></div><div class="col" style="gap:4px;flex:1;min-width:0"><span class="mut" style="font-size:12px">Libre</span><span style="font-size:14px;font-weight:600">77,5×8 · 77,5×6 · 72,5×8</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+      </main></div>
+      <nav class="tabs t5"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Filtrado por ejercicio</b><span>Los filtros activos se ven en naranja; “Quitar filtros” los limpia todos y tocar uno lo cambia. Con un ejercicio elegido, arriba sale su progreso en el rango y cada fila muestra solo sus series ese día, con la rutina donde lo hiciste. El día del récord se marca.</span></figcaption>
+    </figure>
+
+    <!-- E: calendario -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Historial</h1><div class="seg" style="grid-template-columns:1fr 1fr;width:170px"><button>Lista</button><button class="on">Calendario</button></div></div>
+        <div class="fgrid"><button class="fsel"><small>Fecha</small><b>Diciembre</b></button><button class="fsel"><small>Rutina</small><b>Todas</b></button><button class="fsel"><small>Ejercicio</small><b>Todos</b></button></div>
+        <div class="card" style="gap:8px;padding:12px">
+          <div class="row between"><button class="ico dnav" aria-label="Mes anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="disp" style="font-size:17px">Diciembre 2026</span><button class="ico dnav" disabled aria-label="Mes siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div class="cal">
+            <span class="h">L</span><span class="h">M</span><span class="h">X</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span>
+            <span class="d f">30</span>
+            <span class="d e">1<i></i></span><span class="d">2</span><span class="d e">3<i></i></span><span class="d e">4<i></i></span><span class="d e">5<i></i></span><span class="d">6</span>
+            <span class="d e sel">7<i></i></span><span class="d">8</span><span class="d e">9<i></i></span><span class="d">10</span><span class="d hoy">11</span><span class="d f">12</span><span class="d f">13</span>
+            <span class="d f">14</span><span class="d f">15</span><span class="d f">16</span><span class="d f">17</span><span class="d f">18</span><span class="d f">19</span><span class="d f">20</span>
+            <span class="d f">21</span><span class="d f">22</span><span class="d f">23</span><span class="d f">24</span><span class="d f">25</span><span class="d f">26</span><span class="d f">27</span>
+            <span class="d f">28</span><span class="d f">29</span><span class="d f">30</span><span class="d f">31</span>
+          </div>
+          <div class="row between mut" style="font-size:12px;padding:0 4px"><span>5 entrenos en diciembre</span><span>21,4 t</span></div>
+        </div>
+        <span class="sec">Lunes 7 de diciembre</span>
+        <div class="hcard"><div class="hdia"><small>LUN</small><b>7</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Pecho y tríceps</span><span class="mut" style="font-size:12px">64 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Press de banca</span><span class="disp" style="font-size:13px">77,5 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Press inclinado mancuernas</span><span class="disp" style="font-size:13px">30 × 9</span></div>
+            <div class="row between"><span class="mut">+ 3 ejercicios más</span></div>
+          </div></div></div>
+      </main></div>
+      <nav class="tabs t5"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historial</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Vista calendario</b><span>Un mes a la vez; los días entrenados tienen fondo y punto. Al tocar un día salen sus entrenos abajo. Aquí la fecha la da el mes que estás viendo; rutina y ejercicio sí filtran: los días que no coinciden se apagan.</span></figcaption>
+    </figure>
+
+  </div>
+  <div class="decisiones">
+    <h3>Decisiones (aprobadas el 11 dic 2026)</h3>
+    <ol>
+      <li><b>Quinta pestaña “Historial”</b> en la barra de abajo, entre Rutinas y Cuerpo. Las etiquetas quedan un poco más pequeñas para que quepan las cinco.</li>
+      <li><b>Los tres filtros se combinan</b> (por ejemplo, Press de banca en los últimos 3 meses dentro de Pecho y tríceps) y se quedan puestos mientras la app esté abierta.</li>
+      <li><b>Con un ejercicio elegido, la lista cambia</b> a una fila por día con solo las series de ese ejercicio, más su progreso arriba. Sin ejercicio, se ven los entrenos completos.</li>
+      <li><b>Vista calendario</b> como segunda forma de navegar. Si te parece de más, se deja solo la lista.</li>
+      <li><b>Lo que ya hay se reaprovecha:</b> el detalle y la edición de un entreno quedan iguales. “Ver todo” en Estadísticas lleva a la pestaña, y el botón “Ver detalle y editar” de Inicio se mantiene.</li>
     </ol>
   </div>
 </section>

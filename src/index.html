@@ -80,8 +80,8 @@ button.day{border:0;padding:0;width:100%}.day:disabled{opacity:.35;cursor:defaul
 .mini:focus{border-color:var(--acc)}
 .lbl{font-size:11px;color:var(--mut)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid #22252A;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
-nav.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:68px}
-nav.tabs button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500}
+nav.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:68px}
+nav.tabs button{border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;min-width:0;white-space:nowrap}
 nav.tabs button.on{color:var(--acc);font-weight:600}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
 .bar .in{max-width:440px;margin:0 auto;display:flex;gap:10px}
@@ -147,6 +147,30 @@ button.hcard{width:100%;text-align:left;color:var(--tx)}
 .htab td.n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:14px}
 .htab .sin{height:36px;font-size:15px}
 .editado{font-size:11px;color:var(--warn);font-weight:600}
+/* historial: filtros, calendario y vista por ejercicio */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fsel{height:54px;border-radius:14px;border:1px solid var(--line);background:var(--s1);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 12px;gap:2px;min-width:0;text-align:left;color:var(--tx)}
+.fsel small{font-size:11px;color:var(--mut);font-weight:600}
+.fsel b{font-size:14px;color:var(--tx);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsel.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+.fsel.on small,.fsel.on b{color:var(--acc)}
+.fbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.fbar::-webkit-scrollbar{display:none}
+.fbtn{height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;flex-shrink:0}
+.fbtn.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12);color:var(--acc)}
+.opc{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);font-weight:600;font-size:14px}
+.opc.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12);color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:11px;color:var(--mut);font-weight:600;padding:4px 0}
+.cal .d{height:44px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;color:var(--tx2);border:0;padding:0;background:transparent}
+.cal .d.f{color:#3A3F46}
+.cal .d.e{background:var(--s2);color:var(--tx)}
+.cal .d.hoy{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cal .d.sel{background:var(--acc);color:var(--acc-tx)}
+.cal .d i{width:5px;height:5px;border-radius:3px;background:var(--acc);display:block}
+.cal .d.sel i{background:var(--acc-tx)}
+.exrow{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;color:var(--mut)}
+.rec{font-size:10px;font-weight:700;color:var(--acc-tx);background:var(--ok);padding:2px 7px;border-radius:999px;flex-shrink:0}
 @media (prefers-reduced-motion: no-preference){.sw::after{transition:transform .15s}}
 /* selector de color (Ajustes) */
 .accs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
@@ -207,6 +231,7 @@ const I = {
  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
  list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
  body:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>',
+ hist:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
  stats:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
  play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
@@ -233,7 +258,7 @@ const I = {
 const S = { ejercicios: [], rutinas: [], perfil: { pesoMeta: null }, sesiones: [], medidas: [], analisis: [], activo: null, fotos: {} };
 const ui = { view: 'inicio', draft: null, picker: null, sheet: null, toast: null, statsPer: 8, statsEj: null,
   coach: { obj: ['Hipertrofia'], fuentes: { rutinas: true, pesos: true, descansos: true, medidas: true }, semanas: 8, run: null },
-  analisisId: null, chatBusy: false, medidaDraft: null, saveNote: '', histRut: '', sesId: null, sesDesde: null, hed: null };
+  analisisId: null, chatBusy: false, medidaDraft: null, saveNote: '', hf: null, histVista: 'lista', calMes: null, calDia: null, sesId: null, sesDesde: null, hed: null };
 
 /* ---------- almacenamiento (en el celular, con Capacitor Preferences) ---------- */
 const KN = window.KN;
@@ -455,7 +480,7 @@ function atras(){
     return;
   }
   if (v === 'sesion') { const d = ui.sesDesde; go(['historial','stats','inicio'].includes(d) ? d : 'historial'); return; }
-  const padre = { historial: 'stats', medida: 'medidas', coach: 'stats', analisis: 'coach', ajustes: 'inicio', entreno: 'inicio', rutinas: 'inicio', medidas: 'inicio', stats: 'inicio' }[v];
+  const padre = { historial: 'inicio', medida: 'medidas', coach: 'stats', analisis: 'coach', ajustes: 'inicio', entreno: 'inicio', rutinas: 'inicio', medidas: 'inicio', stats: 'inicio' }[v];
   if (padre) go(padre); else KN.minimize();
 }
 
@@ -572,13 +597,13 @@ function render(){
   else if (v === 'historial') html = vHistorial();
   else if (v === 'sesion') html = vSesion();
   else if (v === 'sesionEdit') html = vSesionEdit();
-  const tabs = ['inicio','rutinas','medidas','stats'].includes(v);
+  const tabs = ['inicio','rutinas','historial','medidas','stats'].includes(v);
   $root.innerHTML = '<main class="app' + (tabs ? '' : ' nonav') + '">' + html + '</main>' + (tabs ? navHtml(v) : '');
   renderLayer();
 }
 function navHtml(v){
   const b = (id, ic, t) => '<button data-a="go" data-v="' + id + '" class="' + (v === id ? 'on' : '') + '"' + (v === id ? ' aria-current="page"' : '') + '>' + ic + t + '</button>';
-  return '<nav class="tabs" aria-label="Secciones"><div class="in">' + b('inicio', I.home, 'Inicio') + b('rutinas', I.list, 'Rutinas') + b('medidas', I.body, 'Cuerpo') + b('stats', I.stats, 'Estadísticas') + '</div></nav>';
+  return '<nav class="tabs" aria-label="Secciones"><div class="in">' + b('inicio', I.home, 'Inicio') + b('rutinas', I.list, 'Rutinas') + b('historial', I.hist, 'Historial') + b('medidas', I.body, 'Cuerpo') + b('stats', I.stats, 'Estadísticas') + '</div></nav>';
 }
 function renderLayer(){
   let h = '';
@@ -1185,7 +1210,7 @@ function vStats(){
 }
 
 /* ----- Historial de entrenos: lista, detalle y edición ----- */
-// ui.sesId = entreno abierto; ui.sesDesde = vista desde donde se abrió; ui.histRut = filtro por rutina ('' = todas);
+// ui.sesId = entreno abierto; ui.sesDesde = vista desde donde se abrió; los filtros de la pestaña Historial van en ui.hf (ver vHistorial).
 // ui.hed = borrador de la edición (copia; no se guarda hasta "Guardar cambios").
 const minSes = s => Math.max(0, Math.round((s.fin - s.inicio)/60000));
 const esUniP = p => !!(p && (p.I || p.D));
@@ -1203,24 +1228,150 @@ function fechaLarga(t){
   return DIAS_LARGO[dow(d)] + ', ' + d.getDate() + ' de ' + MESES_LARGO[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' de ' + d.getFullYear() : '') + ' · ' + d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
 }
 const numBadge = et => '<span class="num"' + (et.bi ? ' style="background:var(--acc);color:var(--acc-tx)"' : '') + '>' + et.t + '</span>';
+/* Historial: pestaña propia con filtros que se combinan (fecha, rutina, ejercicio), vista lista o calendario.
+   ui.hf = { fecha: { tipo, desde, hasta }, rut: '', ej: '' } (no se guarda: dura mientras la app está abierta).
+   ui.histVista = 'lista' | 'cal'; ui.calMes = día 1 del mes que se ve (ms); ui.calDia = medianoche del día elegido (ms). */
+const HF_FECHAS = [['semana','Esta semana'],['mes','Este mes'],['ultmes','Último mes'],['3m','Últimos 3 meses'],['anio','Este año'],['todo','Todo']];
+const isoDia = t => { const d = new Date(t), p2 = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+const deIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
+// [desde, hasta) en ms para un filtro de fecha; null = sin límite
+function rangoFecha(f, ahora){
+  const n = new Date(ahora || Date.now()), d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  switch (f && f.tipo) {
+    case 'semana': return [weekStart(n).getTime(), Infinity];
+    case 'mes': return [new Date(n.getFullYear(), n.getMonth(), 1).getTime(), Infinity];
+    case 'ultmes': { const a = new Date(d0); a.setMonth(a.getMonth() - 1); return [a.getTime(), Infinity]; }
+    case '3m': { const a = new Date(d0); a.setMonth(a.getMonth() - 3); return [a.getTime(), Infinity]; }
+    case 'anio': return [new Date(n.getFullYear(), 0, 1).getTime(), Infinity];
+    case 'rango': { const a = deIso(f.desde), b = deIso(f.hasta); return [isNaN(a) ? -Infinity : a, isNaN(b) ? Infinity : b + 864e5]; }
+    default: return null;
+  }
+}
+function fechaFiltroTxt(f){
+  if (!f || f.tipo === 'todo') return 'Todo';
+  if (f.tipo === 'rango') { const a = deIso(f.desde), b = deIso(f.hasta); return (isNaN(a) ? '…' : dstr(a)) + ' – ' + (isNaN(b) ? '…' : dstr(b)); }
+  return { semana: 'Esta semana', mes: 'Este mes', ultmes: 'Último mes', '3m': '3 meses', anio: 'Este año' }[f.tipo] || 'Todo';
+}
+const hfDe = () => ui.hf || (ui.hf = { fecha: { tipo: 'todo' }, rut: '', ej: '' });
+const hfActivo = (hf, conFecha) => !!(hf.rut || hf.ej || (conFecha && hf.fecha.tipo !== 'todo'));
+// Sesiones que pasan los filtros (más reciente primero). conFecha = false para el calendario (ahí la fecha la da el mes).
+function sesFiltradas(hf, conFecha, ahora){
+  const r = conFecha ? rangoFecha(hf.fecha, ahora) : null;
+  return S.sesiones.filter(s => (!r || (s.inicio >= r[0] && s.inicio < r[1])) && (!hf.rut || s.rutinaId === hf.rut) && (!hf.ej || s.ejercicios.some(e => e.ejId === hf.ej)));
+}
+// Ejercicios ya hechos: { ejId, nombre, grupo, veces, ultima }, los más hechos primero
+function ejerciciosHechos(){
+  const m = new Map();
+  S.sesiones.forEach(s => { const vistos = new Set(); s.ejercicios.forEach(e => { if (vistos.has(e.ejId)) return; vistos.add(e.ejId); const x = m.get(e.ejId) || { ejId: e.ejId, nombre: ejName(e.ejId) !== 'Ejercicio' ? ejName(e.ejId) : (e.nombre || 'Ejercicio'), grupo: (ejById(e.ejId) || {}).grupo || 'Otro', veces: 0, ultima: 0 }; x.veces++; x.ultima = Math.max(x.ultima, s.inicio); m.set(e.ejId, x); }); });
+  return [...m.values()].sort((a, b) => b.veces - a.veces || b.ultima - a.ultima);
+}
+// Series de un ejercicio en un texto corto: "77,5×8 · 70×8→60×10 · I 20×10 / D 20×9"
+function seriesTxt(e){
+  const u = e.unidad === 'lb' ? 'lb' : 'kg', c = x => fmt(deKg((x && x.kg) || 0, u)) + '×' + ((x && x.reps) || 0);
+  return e.series.map(x => { const ps = x.pasos || [x]; return ps.some(esUniP) ? 'I ' + ps.map(p => c(p.I)).join('→') + ' / D ' + ps.map(p => c(p.D)).join('→') : ps.map(c).join('→'); }).join(' · ') + (u === 'lb' ? ' lb' : '');
+}
+const mesTxt = d => MESES_LARGO[d.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + d.getFullYear();
+function porMes(lista){ const meses = []; lista.forEach(s => { const d = new Date(s.inicio), k = d.getFullYear() * 12 + d.getMonth(); let g = meses[meses.length - 1]; if (!g || g.k !== k) meses.push(g = { k: k, d: d, ses: [] }); g.ses.push(s); }); return meses; }
+const hdia = d => '<span class="hdia"><small>' + DIAS_LARGO[dow(d)].slice(0, 3).toUpperCase() + '</small><b>' + d.getDate() + '</b></span>';
+function cardSes(s){
+  const ejs = s.ejercicios.map((e, i) => '<span class="row between" style="gap:8px;align-items:baseline"><span class="tx2" style="min-width:0"><span class="acc" style="font-weight:700">' + (i+1) + '</span> ' + esc(e.nombre || ejName(e.ejId)) + (esBiSes(s.ejercicios, i) ? ' <span class="tag" style="font-size:10px;padding:1px 6px">Biserie</span>' : '') + '</span><span class="disp" style="font-size:13px;flex-shrink:0">' + mejorSerieTxt(e) + '</span></span>').join('');
+  return '<button class="hcard" data-a="verSesion" data-id="' + esc(s.id) + '">' + hdia(new Date(s.inicio)) +
+    '<span class="col" style="gap:8px;flex:1;min-width:0"><span class="row between" style="align-items:baseline"><span class="disp" style="font-size:17px;min-width:0">' + esc(s.nombre) + '</span><span class="mut" style="font-size:12px;flex-shrink:0">' + minSes(s) + ' min</span></span>' +
+    '<span class="col" style="gap:4px;font-size:13px">' + ejs + '</span>' + (s.editado ? '<span class="editado">Editado el ' + dstr(s.editado) + '</span>' : '') + '</span></button>';
+}
 function vHistorial(){
-  const head = '<div class="row between" style="margin:-12px -8px 0"><button class="ico" data-a="atras" aria-label="Volver">' + I.back + '</button><span style="font-weight:600">Historial</span><span style="width:44px"></span></div>';
-  if (!S.sesiones.length) return head + '<div class="empty">Aún no hay entrenos registrados.</div>';
-  const conSes = S.rutinas.filter(r => S.sesiones.some(s => s.rutinaId === r.id));
-  if (ui.histRut && !conSes.some(r => r.id === ui.histRut)) ui.histRut = '';
-  const lista = ui.histRut ? S.sesiones.filter(s => s.rutinaId === ui.histRut) : S.sesiones;
-  const filtro = '<select class="field" style="height:44px;font-size:14px;font-weight:600" data-ch="histRut" aria-label="Filtrar por rutina"><option value="">Todas las rutinas</option>' + conSes.map(r => '<option value="' + esc(r.id) + '"' + (r.id === ui.histRut ? ' selected' : '') + '>' + esc(r.nombre) + '</option>').join('') + '</select>';
-  // por mes, el más reciente arriba (S.sesiones ya va ordenado)
-  const meses = [];
-  lista.forEach(s => { const d = new Date(s.inicio), k = d.getFullYear() * 12 + d.getMonth(); let g = meses[meses.length - 1]; if (!g || g.k !== k) meses.push(g = { k: k, d: d, ses: [] }); g.ses.push(s); });
-  const card = s => {
-    const d = new Date(s.inicio);
-    const ejs = s.ejercicios.map((e, i) => '<span class="row between" style="gap:8px;align-items:baseline"><span class="tx2" style="min-width:0"><span class="acc" style="font-weight:700">' + (i+1) + '</span> ' + esc(e.nombre || ejName(e.ejId)) + (esBiSes(s.ejercicios, i) ? ' <span class="tag" style="font-size:10px;padding:1px 6px">Biserie</span>' : '') + '</span><span class="disp" style="font-size:13px;flex-shrink:0">' + mejorSerieTxt(e) + '</span></span>').join('');
-    return '<button class="hcard" data-a="verSesion" data-id="' + esc(s.id) + '"><span class="hdia"><small>' + DIAS_LARGO[dow(d)].slice(0, 3).toUpperCase() + '</small><b>' + d.getDate() + '</b></span>' +
-      '<span class="col" style="gap:8px;flex:1;min-width:0"><span class="row between" style="align-items:baseline"><span class="disp" style="font-size:17px;min-width:0">' + esc(s.nombre) + '</span><span class="mut" style="font-size:12px;flex-shrink:0">' + minSes(s) + ' min</span></span>' +
-      '<span class="col" style="gap:4px;font-size:13px">' + ejs + '</span>' + (s.editado ? '<span class="editado">Editado el ' + dstr(s.editado) + '</span>' : '') + '</span></button>';
-  };
-  return head + filtro + meses.map(g => '<span class="mes">' + MESES_LARGO[g.d.getMonth()].replace(/^./, c => c.toUpperCase()) + ' ' + g.d.getFullYear() + ' · ' + g.ses.length + (g.ses.length === 1 ? ' entreno' : ' entrenos') + '</span>' + g.ses.map(card).join('')).join('');
+  const hf = hfDe(), cal = ui.histVista === 'cal';
+  const head = '<div class="row between"><h1>Historial</h1><div class="seg" style="grid-template-columns:1fr 1fr;width:180px">' + [['lista','Lista'],['cal','Calendario']].map(([k, t]) => '<button class="' + ((cal ? 'cal' : 'lista') === k ? 'on' : '') + '" data-a="histVista" data-v="' + k + '" aria-pressed="' + ((cal ? 'cal' : 'lista') === k) + '">' + t + '</button>').join('') + '</div></div>';
+  if (!S.sesiones.length) return head + '<div class="card"><div class="empty">Aún no hay entrenos registrados. Cuando termines el primero, aquí podrás verlo, filtrarlo y editarlo.</div></div>';
+  if (hf.rut && !S.sesiones.some(s => s.rutinaId === hf.rut)) hf.rut = '';
+  if (hf.ej && !S.sesiones.some(s => s.ejercicios.some(e => e.ejId === hf.ej))) hf.ej = '';
+  const calMes = ui.calMes != null ? new Date(ui.calMes) : (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), 1); })();
+  const sel = (k, l, v, on, a) => '<' + (a ? 'button' : 'div') + ' class="fsel' + (on ? ' on' : '') + '"' + (a ? ' data-a="hfAbrir" data-k="' + k + '" aria-label="Filtrar por ' + l.toLowerCase() + ': ' + esc(v) + '"' : '') + '><small>' + l + '</small><b>' + esc(v) + '</b></' + (a ? 'button' : 'div') + '>';
+  const filtros = '<div class="fgrid">' + (cal ? sel('fecha', 'Mes', MESES_LARGO[calMes.getMonth()].replace(/^./, c => c.toUpperCase()), false, false) : sel('fecha', 'Fecha', fechaFiltroTxt(hf.fecha), hf.fecha.tipo !== 'todo', true)) +
+    sel('rut', 'Rutina', hf.rut ? (rutById(hf.rut) || {}).nombre || 'Rutina' : 'Todas', !!hf.rut, true) + sel('ej', 'Ejercicio', hf.ej ? ejName(hf.ej) : 'Todos', !!hf.ej, true) + '</div>';
+  const lista = sesFiltradas(hf, !cal);
+  const quitar = hfActivo(hf, !cal) ? '<div class="row between" style="margin-top:-8px"><span class="mut" style="font-size:12px">' + (cal ? 'Filtros activos' : lista.length + (lista.length === 1 ? ' entreno' : ' entrenos') + (hf.ej ? ' con ' + esc(ejName(hf.ej)) : '')) + '</span><button class="acc" style="border:0;background:none;font-size:13px;font-weight:700;padding:2px 0" data-a="hfQuitar">Quitar filtros</button></div>' : '';
+  return head + filtros + quitar + (cal ? vHistCal(hf, calMes) : hf.ej ? vHistEj(hf, lista) : vHistLista(lista));
+}
+function vHistLista(lista){
+  if (!lista.length) return '<div class="card"><div class="empty">No hay entrenos con estos filtros.</div></div>';
+  const vol = lista.reduce((t, s) => t + volSesion(s), 0), dur = lista.reduce((t, s) => t + minSes(s), 0) / lista.length;
+  const stat = (l, v, u) => '<div class="stat"><span class="mut" style="font-size:12px">' + l + '</span><b>' + v + (u ? '<small> ' + u + '</small>' : '') + '</b></div>';
+  return '<div class="grid3">' + stat('Entrenos', lista.length, '') + stat('Volumen', fmt(vol / 1000, vol >= 100000 ? 0 : 1), 't') + stat('Duración prom.', Math.round(dur), 'min') + '</div>' +
+    porMes(lista).map(g => '<span class="mes">' + mesTxt(g.d) + ' · ' + g.ses.length + (g.ses.length === 1 ? ' entreno' : ' entrenos') + '</span>' + g.ses.map(cardSes).join('')).join('');
+}
+// Con un ejercicio elegido: su progreso en lo filtrado y una fila por día con solo sus series.
+function vHistEj(hf, lista){
+  if (!lista.length) return '<div class="card"><div class="empty">No hiciste ' + esc(ejName(hf.ej)) + ' con estos filtros.</div></div>';
+  const de = s => { const es = s.ejercicios.filter(e => e.ejId === hf.ej); return { e: Object.assign({}, es[0], { series: es.reduce((t, e) => t.concat(e.series), []) }), r: resumenEj(es.reduce((t, e) => t.concat(e.series), [])) }; };
+  const filas = lista.map(s => Object.assign({ s: s }, de(s)));
+  const u = filas[0].e.unidad === 'lb' ? 'lb' : 'kg';
+  const mejor = filas.reduce((b, f) => !b || f.r.kg > b.r.kg + 0.01 || (Math.abs(f.r.kg - b.r.kg) <= 0.01 && f.r.reps > b.r.reps) ? f : b, null);
+  const crono = filas.slice().reverse(), dK = crono[crono.length - 1].r.kg - crono[0].r.kg;
+  const rec = mejorEj(hf.ej), recT = rec ? rec.inicio : null;
+  const series = filas.reduce((t, f) => t + f.e.series.length, 0), vol = filas.reduce((t, f) => t + f.e.series.reduce((a, x) => a + volSerie(x), 0), 0), rm = Math.max(...filas.map(f => f.r.rm));
+  const stat = (l, v, un) => '<div class="stat" style="background:var(--s2);padding:10px"><span class="mut" style="font-size:11px">' + l + '</span><b style="font-size:18px">' + v + (un ? '<small> ' + un + '</small>' : '') + '</b></div>';
+  const prog = '<div class="card" style="gap:10px"><div class="row between"><span class="sec">' + esc(ejName(hf.ej)) + ' · ' + filas.length + (filas.length === 1 ? ' vez' : ' veces') + '</span><span class="mut" style="font-size:12px">mejor serie</span></div>' +
+    '<div class="row" style="align-items:baseline;gap:10px;flex-wrap:wrap"><span class="disp" style="font-size:28px">' + fmt(deKg(mejor.r.kg, u)) + ' × ' + mejor.r.reps + (u === 'lb' ? ' lb' : '') + '</span>' + (crono.length > 1 ? '<span style="font-size:13px;font-weight:600;color:' + (dK > 0.01 ? 'var(--ok)' : dK < -0.01 ? 'var(--bad)' : 'var(--mut)') + '">' + (dK > 0.01 ? '+' : dK < -0.01 ? '−' : '') + fmt(deKg(Math.abs(dK), u)) + ' ' + u + ' desde ' + esc(dstr(crono[0].s.inicio)) + '</span>' : '') + '</div>' +
+    lineSvg(crono.map(f => ({ x: dstr(f.s.inicio), y: Math.round(deKg(f.r.kg, u) * 10) / 10 })), 'Peso máximo por entreno en ' + ejName(hf.ej)) +
+    '<div class="grid3">' + stat('1RM est.', fmt(deKg(rm, u), 0), u) + stat('Series', series, '') + stat('Volumen', fmt(vol / 1000, 1), 't') + '</div></div>';
+  const fila = f => '<button class="exrow" data-a="verSesion" data-id="' + esc(f.s.id) + '"' + (f.s.inicio === recT ? ' style="border-color:var(--ok)"' : '') + '>' + hdia(new Date(f.s.inicio)) +
+    '<span class="col" style="gap:4px;flex:1;min-width:0;text-align:left"><span class="row" style="gap:6px"><span class="mut" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(f.s.nombre) + '</span>' + (f.s.inicio === recT ? '<span class="rec">Récord</span>' : '') + '</span><span style="font-size:14px;font-weight:600">' + esc(seriesTxt(f.e)) + '</span></span>' + I.next + '</button>';
+  const fm = new Map(filas.map(f => [f.s.id, f]));
+  return prog + porMes(lista).map(g => '<span class="mes">' + mesTxt(g.d) + '</span>' + g.ses.map(s => fila(fm.get(s.id))).join('')).join('');
+}
+function vHistCal(hf, mes){
+  const y = mes.getFullYear(), mo = mes.getMonth(), ini = new Date(y, mo, 1).getTime(), fin = new Date(y, mo + 1, 1).getTime();
+  const hoy0 = new Date(); hoy0.setHours(0, 0, 0, 0);
+  const delMes = sesFiltradas(hf, false).filter(s => s.inicio >= ini && s.inicio < fin);
+  const dias = new Set(delMes.map(s => { const d = new Date(s.inicio); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }));
+  let cel = DIAS.map(d => '<span class="h">' + d + '</span>').join('');
+  const lead = dow(new Date(ini)), nDias = new Date(y, mo + 1, 0).getDate();
+  for (let i = 0; i < lead; i++) cel += '<span></span>';
+  for (let n = 1; n <= nDias; n++) {
+    const t = new Date(y, mo, n).getTime(), has = dias.has(t), cls = 'd' + (has ? ' e' : '') + (t === ui.calDia ? ' sel' : '') + (t === hoy0.getTime() ? ' hoy' : '') + (t > hoy0.getTime() ? ' f' : '');
+    cel += has ? '<button class="' + cls + '" data-a="calDia" data-t="' + t + '" aria-label="' + n + ' de ' + MESES_LARGO[mo] + '"' + (t === ui.calDia ? ' aria-pressed="true"' : '') + '>' + n + '<i></i></button>' : '<span class="' + cls + '">' + n + '</span>';
+  }
+  const esActual = y === hoy0.getFullYear() && mo === hoy0.getMonth();
+  const vol = delMes.reduce((t, s) => t + volSesion(s), 0);
+  const card = '<div class="card" style="gap:8px;padding:12px"><div class="row between"><button class="ico dnav" data-a="calMes" data-d="-1" aria-label="Mes anterior">' + I.back + '</button><span class="disp" style="font-size:17px">' + mesTxt(mes) + '</span><button class="ico dnav" data-a="calMes" data-d="1" aria-label="Mes siguiente"' + (esActual ? ' disabled' : '') + '>' + I.next + '</button></div>' +
+    '<div class="cal">' + cel + '</div><div class="row between mut" style="font-size:12px;padding:0 4px"><span>' + delMes.length + (delMes.length === 1 ? ' entreno' : ' entrenos') + ' en ' + MESES_LARGO[mo] + '</span><span>' + (vol ? fmt(vol / 1000, 1) + ' t' : '') + '</span></div></div>';
+  const delDia = ui.calDia != null && ui.calDia >= ini && ui.calDia < fin ? delMes.filter(s => s.inicio >= ui.calDia && s.inicio < ui.calDia + 864e5).sort((a, b) => a.inicio - b.inicio) : [];
+  const d = ui.calDia != null ? new Date(ui.calDia) : null;
+  return card + (delDia.length ? '<span class="sec">' + DIAS_LARGO[dow(d)] + ' ' + d.getDate() + ' de ' + MESES_LARGO[d.getMonth()] + '</span>' + delDia.map(cardSes).join('') : '<p class="note" style="margin:0;text-align:center">' + (delMes.length ? 'Toca un día marcado para ver sus entrenos.' : 'No hay entrenos' + (hfActivo(hf, false) ? ' con estos filtros' : '') + ' en este mes.') + '</p>');
+}
+// Hojas de los filtros
+function vSheetHF(s){
+  const hf = hfDe(), x = '<button class="ico" data-a="cerrarSheet" aria-label="Cerrar">' + I.x + '</button>';
+  if (s.tipo === 'hfFecha') {
+    const prueba = { fecha: { tipo: 'rango', desde: s.desde, hasta: s.hasta }, rut: hf.rut, ej: hf.ej };
+    const n = sesFiltradas(prueba, true).length, valido = !isNaN(deIso(s.desde)) && !isNaN(deIso(s.hasta)) && deIso(s.desde) <= deIso(s.hasta);
+    return '<div class="row between"><span class="disp" style="font-size:22px">Fecha</span>' + x + '</div>' +
+      '<div class="grid2" style="gap:8px">' + HF_FECHAS.map(([k, t]) => '<button class="opc' + (hf.fecha.tipo === k ? ' on' : '') + '" data-a="hfFecha" data-t="' + k + '">' + t + '</button>').join('') + '</div>' +
+      '<span class="sec" style="margin-top:4px">O un rango de fechas</span>' +
+      '<div class="grid2"><label class="col" style="gap:6px"><span class="mut" style="font-size:12px">Desde</span><input type="date" class="field" data-ch="hfRango" data-f="desde" value="' + esc(s.desde) + '" max="' + todayISO() + '"></label><label class="col" style="gap:6px"><span class="mut" style="font-size:12px">Hasta</span><input type="date" class="field" data-ch="hfRango" data-f="hasta" value="' + esc(s.hasta) + '" max="' + todayISO() + '"></label></div>' +
+      '<button class="btn" data-a="hfRangoOk"' + (valido ? '' : ' disabled') + '>' + (valido ? 'Ver ' + n + (n === 1 ? ' entreno' : ' entrenos') : 'Elige las dos fechas') + '</button>' +
+      (hf.fecha.tipo !== 'todo' ? '<button class="btn soft" data-a="hfFecha" data-t="todo">Quitar filtro de fecha</button>' : '');
+  }
+  if (s.tipo === 'hfRut') {
+    const rs = S.rutinas.filter(r => S.sesiones.some(z => z.rutinaId === r.id));
+    const n = id => S.sesiones.filter(z => z.rutinaId === id).length;
+    const op = (id, t, sub) => '<button class="item" style="text-align:left;color:var(--tx)" data-a="hfRut" data-id="' + esc(id) + '"><span class="col" style="gap:2px;flex:1;min-width:0"><span style="font-weight:600">' + esc(t) + '</span>' + (sub ? '<span class="mut" style="font-size:12px">' + sub + '</span>' : '') + '</span>' + (hf.rut === id ? '<span class="chk on" style="width:28px;height:28px">' + I.check + '</span>' : '') + '</button>';
+    return '<div class="row between"><span class="disp" style="font-size:22px">Rutina</span>' + x + '</div>' + op('', 'Todas las rutinas', '') + rs.map(r => op(r.id, r.nombre, n(r.id) + (n(r.id) === 1 ? ' entreno' : ' entrenos'))).join('') +
+      (!rs.length ? '<p class="note">Aún no hay entrenos hechos desde una rutina.</p>' : '');
+  }
+  if (s.tipo === 'hfEj') {
+    const q = (s.q || '').toLowerCase(), todos = ejerciciosHechos();
+    const grupos = GRUPOS.filter(g => todos.some(e => e.grupo === g));
+    const lista = todos.filter(e => (!s.grupo || e.grupo === s.grupo) && (!q || e.nombre.toLowerCase().includes(q)));
+    return '<div class="row between"><span class="disp" style="font-size:22px">Ejercicio</span>' + x + '</div>' +
+      '<label class="row field" style="gap:10px;color:var(--mut)">' + I.search + '<input data-in="hfQ" value="' + esc(s.q || '') + '" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" style="flex:1;background:transparent;border:0;outline:none;color:var(--tx)"></label>' +
+      '<div class="fbar">' + [['', 'Todos']].concat(grupos.map(g => [g, g])).map(([g, t]) => '<button class="fbtn' + ((s.grupo || '') === g ? ' on' : '') + '" data-a="hfGrupo" data-g="' + esc(g) + '">' + esc(t) + '</button>').join('') + '</div>' +
+      (hf.ej ? '<button class="btn soft" data-a="hfEj" data-id="">Todos los ejercicios</button>' : '') +
+      (!q && !s.grupo ? '<span class="sec">Los que más haces</span>' : '') +
+      '<div class="col" style="gap:8px" id="hfEjList">' + (lista.map(e => '<button class="item" style="text-align:left;color:var(--tx)" data-a="hfEj" data-id="' + esc(e.ejId) + '">' + miniEj(e.ejId, 40) + '<span class="col" style="gap:2px;flex:1;min-width:0"><span style="font-weight:600">' + esc(e.nombre) + '</span><span class="mut" style="font-size:12px">' + e.veces + (e.veces === 1 ? ' vez' : ' veces') + ' · última: ' + esc(dstr(e.ultima)) + '</span></span>' + (hf.ej === e.ejId ? '<span class="chk on" style="width:28px;height:28px">' + I.check + '</span>' : '') + '</button>').join('') || '<p class="note">No hay ejercicios hechos con ese nombre.</p>') + '</div>';
+  }
+  return '';
 }
 // Filas de la tabla del detalle. Pirámide: "70 → 60"; unilateral: una fila por lado.
 function filasDetalle(e){
@@ -1878,6 +2029,8 @@ function vSheet(){
       '<button class="btn" data-a="elegirFoto">' + I.cam + (propia ? 'Cambiar mi foto' : f.length ? 'Usar una foto mía' : 'Agregar foto') + '</button>' +
       (propia ? '<button class="btn soft" style="color:var(--bad)" data-a="quitarFoto">' + I.trash + 'Quitar mi foto</button>' : '') +
       (!propia && f.length ? '<span class="note" style="margin:0;font-size:12px">Fotos de free-exercise-db (dominio público).</span>' : '');
+  } else if (/^hf/.test(s.tipo)) {
+    h = vSheetHF(s);
   } else if (s.tipo === 'confirmar') {
     h = '<span class="disp" style="font-size:22px">' + esc(s.titulo) + '</span><span class="tx2">' + esc(s.texto) + '</span><button class="btn" style="background:var(--bad)" data-a="confirmarSi">' + esc(s.boton) + '</button><button class="btn soft" data-a="cerrarSheet">Cancelar</button>';
   }
@@ -1954,6 +2107,22 @@ const A = {
   cerrarSheet: () => { ui.sheet = null; renderLayer(); },
   confirmarSi: () => { const fn = ui.sheet.fn; ui.sheet = null; fn(); renderLayer(); },
   atras: () => atras(),
+  histVista: el => { ui.histVista = el.dataset.v === 'cal' ? 'cal' : 'lista'; render(); },
+  hfAbrir: el => {
+    const k = el.dataset.k, hf = hfDe();
+    if (k === 'fecha') { const a = new Date(); a.setMonth(a.getMonth() - 3); ui.sheet = { tipo: 'hfFecha', desde: hf.fecha.desde || isoDia(a), hasta: hf.fecha.hasta || todayISO() }; }
+    else if (k === 'rut') ui.sheet = { tipo: 'hfRut' };
+    else ui.sheet = { tipo: 'hfEj', q: '', grupo: '' };
+    renderLayer();
+  },
+  hfQuitar: () => { const hf = hfDe(); hf.rut = ''; hf.ej = ''; if (ui.histVista !== 'cal') hf.fecha = { tipo: 'todo' }; render(); },
+  hfFecha: el => { hfDe().fecha = { tipo: el.dataset.t }; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  hfRangoOk: () => { const s = ui.sheet; hfDe().fecha = { tipo: 'rango', desde: s.desde, hasta: s.hasta }; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  hfRut: el => { hfDe().rut = el.dataset.id || ''; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  hfEj: el => { hfDe().ej = el.dataset.id || ''; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  hfGrupo: el => { ui.sheet.grupo = el.dataset.g || ''; renderLayer(); },
+  calMes: el => { const b = ui.calMes != null ? new Date(ui.calMes) : new Date(); const m = new Date(b.getFullYear(), b.getMonth() + (+el.dataset.d), 1), n = new Date(); if (m > new Date(n.getFullYear(), n.getMonth(), 1)) return; ui.calMes = m.getTime(); ui.calDia = null; render(); },
+  calDia: el => { const t = +el.dataset.t; ui.calDia = ui.calDia === t ? null : t; render(); },
   verSesion: el => { ui.sesId = el.dataset.id; if (ui.view !== 'sesion') ui.sesDesde = ui.view; go('sesion'); },
   editarSesion: () => { const s = S.sesiones.find(x => x.id === ui.sesId); if (!s) return; ui.hed = borradorDeSesion(s); go('sesionEdit'); },
   hedUnidad: el => { const e = ui.hed.ejercicios[+el.dataset.e], u = el.dataset.u === 'lb' ? 'lb' : 'kg'; if (e.unidad === u) return; e.unidad = u; ui.hed.sucio = true; render(); },
@@ -2005,6 +2174,7 @@ document.addEventListener('input', e => {
   else if (k === 'item') ui.draft.items[+el.dataset.i][el.dataset.f] = el.value;
   else if (k === 'pickerQ') { ui.picker.q = el.value; const pos = el.selectionStart; renderLayer(); const n = document.querySelector('[data-in="pickerQ"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
   else if (k === 'nuevoEjNombre') ui.picker.nombre = el.value;
+  else if (k === 'hfQ') { ui.sheet.q = el.value; const pos = el.selectionStart; renderLayer(); const n = document.querySelector('[data-in="hfQ"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
   else if (k === 'set') { const x = S.activo.ejercicios[+el.dataset.e].series[+el.dataset.i].pasos[+el.dataset.p]; const c = el.dataset.l ? x[el.dataset.l] : x; c[el.dataset.f] = el.value; saveActivo(true); }
   else if (k === 'hset') { const p = ui.hed.ejercicios[+el.dataset.e].series[+el.dataset.i].pasos[+el.dataset.p]; (el.dataset.l ? p[el.dataset.l] : p)[el.dataset.f] = el.value; ui.hed.sucio = true; }
   else if (k === 'hed') { ui.hed[el.dataset.f] = el.value; ui.hed.sucio = true; }
@@ -2015,7 +2185,7 @@ document.addEventListener('change', e => {
   if (k === 'item') ui.draft.items[+el.dataset.i][el.dataset.f] = +el.value;
   else if (k === 'nuevoEjGrupo') ui.picker.grupo = el.value;
   else if (k === 'statsEj') { ui.statsEj = el.value; render(); }
-  else if (k === 'histRut') { ui.histRut = el.value; render(); }
+  else if (k === 'hfRango') { ui.sheet[el.dataset.f] = el.value; renderLayer(); }
   else if (k === 'coachSem') { ui.coach.semanas = +el.value; render(); }
 });
 boot();
