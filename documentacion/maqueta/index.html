@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kratos · Maqueta de la interfaz</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="maqueta.css">
+</head>
+<body class="lienzo">
+
+<!--
+  Maqueta estática de Kratos (solo HTML y CSS, sin JavaScript).
+  - app.css es copia de los estilos de src/index.html: las pantallas se ven igual que en la app.
+  - maqueta.css es solo el lienzo (marcos de teléfono, notas) y las piezas nuevas que aún no existen en la app.
+  - Lo nuevo se agrega como una sección más ("Propuesta"); cuando se implementa, pasa a "Pantallas actuales".
+  Datos de ejemplo: hoy es jueves 10 de diciembre de 2026.
+-->
+
+<header class="lienzo-head">
+  <span class="sec acc">Kratos · documentación</span>
+  <h1>Maqueta de la interfaz</h1>
+  <p>Las pantallas de la app con los estilos reales, para ver cómo se ve hoy y probar los cambios antes de programarlos. Cada propuesta muestra el antes y el después, con las decisiones que hay que tomar.</p>
+  <nav class="indice" aria-label="Secciones">
+    <a href="#actuales">Pantallas actuales</a>
+    <a href="#historial">Propuesta 1 · Historial de entrenos</a>
+    <a href="#campos">Propuesta 2 · Campos de peso y reps</a>
+    <a href="#referencia">Propuesta 3 · Mejor entreno o anterior</a>
+  </nav>
+</header>
+
+<!-- ===================================================================== -->
+<section class="bloque" id="actuales">
+  <header>
+    <span class="estado">En la app · versión 1.0.7</span>
+    <h2>Pantallas actuales</h2>
+    <p>Cómo se ve la app hoy. Sirve de base para comparar las propuestas.</p>
+  </header>
+  <div class="fila">
+
+    <!-- Inicio -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between" style="align-items:flex-start"><div class="col" style="gap:4px"><span class="mut" style="font-size:13px">Jueves, 10 de diciembre</span><h1>Hoy</h1></div><button class="ico box" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+        <div class="col"><div class="row between"><span class="sec">Esta semana</span><div class="row" style="gap:2px"><button class="ico dnav" aria-label="Día anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ico dnav" disabled aria-label="Día siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+          <div class="grid7">
+            <button class="day"><span class="l">L</span><span class="n">7</span><span class="dot on"></span></button>
+            <button class="day"><span class="l">M</span><span class="n">8</span><span class="dot"></span></button>
+            <button class="day"><span class="l">X</span><span class="n">9</span><span class="dot on"></span></button>
+            <button class="day today"><span class="l">J</span><span class="n">10</span><span class="dot"></span></button>
+            <button class="day" disabled><span class="l">V</span><span class="n">11</span><span class="dot"></span></button>
+            <button class="day" disabled><span class="l">S</span><span class="n">12</span><span class="dot"></span></button>
+            <button class="day" disabled><span class="l">D</span><span class="n">13</span><span class="dot"></span></button>
+          </div></div>
+        <div class="card"><div class="row between" style="align-items:flex-start"><div class="col" style="gap:6px"><span class="sec acc">Rutina de hoy</span><span class="disp" style="font-size:24px">Pecho y tríceps</span><span class="mut" style="font-size:14px">Pecho, Tríceps</span></div><span class="tag">5 ejercicios</span></div><div class="row tx2" style="font-size:13px;gap:16px"><span>Última vez: hace 3 días</span></div><button class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Empezar entreno</button></div>
+        <div class="grid3"><div class="stat"><span class="mut" style="font-size:12px">Entrenos</span><b>2<small>/4</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Volumen</span><b>16,8<small> t</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Racha</span><b>6<small> sem</small></b></div></div>
+        <div class="col"><span class="sec">Último entreno</span><div class="item"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Espalda y bíceps</span><span class="mut" style="font-size:13px">ayer, 58 min, 7.940 kg movidos</span></div></div></div>
+      </main></div>
+      <nav class="tabs"><div class="in">
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Inicio</b><span>Semana con días entrenados, rutina del día y resumen.</span></figcaption>
+    </figure>
+
+    <!-- Rutinas -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Rutinas</h1><button class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva</button></div>
+        <div class="col" style="gap:12px">
+          <div class="item" style="padding:16px;border-radius:18px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span class="row" style="gap:8px;flex-wrap:wrap"><span class="disp" style="font-size:18px">Pecho y tríceps</span><span class="tag acc" style="font-size:11px;padding:2px 8px">Lun, Jue</span></span><span class="tx2" style="font-size:13px">Pecho, Tríceps</span><span class="mut" style="font-size:12px">5 ejercicios, hace 3 días</span></div><button class="ico box" style="width:48px;height:48px;border-radius:24px;background:var(--s2);border:0;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+          <div class="item" style="padding:16px;border-radius:18px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span class="row" style="gap:8px;flex-wrap:wrap"><span class="disp" style="font-size:18px">Espalda y bíceps</span><span class="tag acc" style="font-size:11px;padding:2px 8px">Mar, Mié</span></span><span class="tx2" style="font-size:13px">Espalda, Bíceps</span><span class="mut" style="font-size:12px">6 ejercicios, ayer</span></div><button class="ico box" style="width:48px;height:48px;border-radius:24px;background:var(--s2);border:0;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+          <div class="item" style="padding:16px;border-radius:18px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span class="row" style="gap:8px;flex-wrap:wrap"><span class="disp" style="font-size:18px">Pierna</span><span class="tag acc" style="font-size:11px;padding:2px 8px">Sáb</span></span><span class="tx2" style="font-size:13px">Pierna, Glúteo</span><span class="mut" style="font-size:12px">6 ejercicios, hace 5 días</span></div><button class="ico box" style="width:48px;height:48px;border-radius:24px;background:var(--s2);border:0;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+          <div class="item" style="padding:16px;border-radius:18px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span class="row" style="gap:8px;flex-wrap:wrap"><span class="disp" style="font-size:18px">Hombro y core</span><span class="tag acc" style="font-size:11px;padding:2px 8px">Vie</span></span><span class="tx2" style="font-size:13px">Hombro, Core</span><span class="mut" style="font-size:12px">5 ejercicios, hace 6 días</span></div><button class="ico box" style="width:48px;height:48px;border-radius:24px;background:var(--s2);border:0;color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button></div>
+        </div>
+      </main></div>
+      <nav class="tabs"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Rutinas</b><span>Lista de rutinas con sus días; el botón redondo empieza el entreno.</span></figcaption>
+    </figure>
+
+    <!-- Entreno (actual) -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico" aria-label="Minimizar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="col" style="gap:2px;align-items:center"><span class="mut" style="font-size:13px">Pecho y tríceps</span><span class="disp" style="font-size:20px">12:48</span></div><button class="pill" style="height:40px;border-radius:12px">Terminar</button></div>
+        <div class="col" style="gap:8px"><div class="row between mut" style="font-size:12px"><span>Bloque 1 de 5</span><span>1 de 6 series</span></div><div class="prog"><span class="cur"></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>Press de banca</h2><span class="mut" style="font-size:13px">Descanso 2:00</span><span class="mut" style="font-size:12px">Referencia: mejor entreno, 26 nov (hace 2 semanas)</span></div><span class="useg"><button class="on">kg</button><button>lb</button></span></div>
+        <div class="ejfotos"><button><img src="../../resources/ejercicios/press-de-banca-0.webp" alt=""><small>Inicio</small></button><button><img src="../../resources/ejercicios/press-de-banca-1.webp" alt=""><small>Final</small></button></div>
+        <div class="sets">
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="sblk done"><div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="col" style="gap:1px"><span class="mut" style="font-size:12px">80 × 8</span></span><input class="sin" value="80"><input class="sin" value="8"><button class="chk on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk cur"><div class="srow"><span style="text-align:center;font-weight:700">2</span><span class="col" style="gap:1px"><span class="mut" style="font-size:12px">80 × 7</span></span><input class="sin" placeholder="80"><input class="sin" placeholder="7"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+            <div class="row" style="gap:6px;padding:0 2px 6px 42px"><span class="tag">+ Peso (pirámide)</span></div></div>
+          <div class="row" style="gap:8px;margin-top:4px"><button class="btn soft" style="height:44px;font-size:14px">+ Añadir serie</button></div>
+        </div>
+        <div class="item" style="background:#141518"><span class="mut" style="font-size:13px">Siguiente</span><span style="flex:1;font-weight:600">Press inclinado con mancuernas</span></div>
+      </main></div>
+      <div class="bar"><div class="in"><button class="ico box" style="width:52px;height:52px;border-radius:14px" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" style="flex:1;font-size:15px">Hecha, iniciar descanso</button><button class="ico box" style="width:52px;height:52px;border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+      </div>
+      <figcaption><b>Entreno</b><span>Series del ejercicio. La columna “Mejor” y la sombra gris dentro de los campos muestran lo mismo.</span></figcaption>
+    </figure>
+
+    <!-- Descanso -->
+    <figure class="pant">
+      <div class="phone"><div class="overlay"><div class="in">
+        <div class="row between"><span class="sec acc">Descanso</span><span class="mut">13:30</span></div>
+        <div class="col" style="flex:1;align-items:center;justify-content:center;gap:24px"><div style="position:relative;width:260px;height:260px"><svg width="260" height="260" viewBox="0 0 272 272"><circle cx="136" cy="136" r="120" fill="none" stroke="#202328" stroke-width="14"/><circle cx="136" cy="136" r="120" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="245" transform="rotate(-90 136 136)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span class="disp" style="font-size:68px;letter-spacing:-2px">1:21</span><span class="mut" style="font-size:14px">de 2:00</span></div></div>
+          <div class="row" style="gap:12px"><button class="btn soft" style="width:96px;color:var(--tx)">−15 s</button><button class="btn soft" style="width:96px;color:var(--tx)">+15 s</button></div></div>
+        <div class="card"><span class="sec">A continuación</span><span style="font-weight:600">Press de banca, serie 2<span class="disp acc" style="float:right">80 kg × 7</span></span></div>
+        <button class="btn">Empezar siguiente serie</button>
+      </div></div></div>
+      <figcaption><b>Descanso</b><span>Cuenta regresiva con alarma; muestra la serie que sigue.</span></figcaption>
+    </figure>
+
+    <!-- Estadísticas -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Estadísticas</h1><button class="pill out"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Coach IA</button></div>
+        <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button>4 sem</button><button class="on">2 meses</button><button>6 meses</button><button>Todo</button></div>
+        <div class="grid3"><div class="stat"><span class="mut" style="font-size:12px">Entrenos</span><b>29</b></div><div class="stat"><span class="mut" style="font-size:12px">Duración prom.</span><b>61<small> min</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Descanso prom.</span><b>1:52</b></div></div>
+        <div class="card"><div class="row between"><span class="sec">Peso máximo</span><span class="tag">Press de banca</span></div><div class="row" style="align-items:baseline"><span class="disp" style="font-size:30px">80 kg</span><span style="font-size:13px;font-weight:600;color:var(--acc)">+7,5 kg en el periodo</span></div>
+          <svg viewBox="0 0 300 90" width="100%" height="90"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="5,75 45,70 85,62 125,62 165,48 205,40 245,30 290,30"/></svg></div>
+        <div class="col" style="gap:8px"><span class="sec">Historial</span>
+          <div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Espalda y bíceps</span><span class="mut" style="font-size:13px">9 dic, 58 min, 17 series</span></div><button class="ico" style="color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+          <div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Pecho y tríceps</span><span class="mut" style="font-size:13px">7 dic, 64 min, 18 series</span></div><button class="ico" style="color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+        </div>
+      </main></div>
+      <nav class="tabs"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Estadísticas</b><span>Al final hay un historial de 12 entrenos: solo nombre, fecha y un botón para borrar. No deja ver el detalle ni editar.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section class="bloque" id="historial">
+  <header>
+    <span class="estado nuevo">Aprobada · implementada</span>
+    <h2>1 · Historial de entrenos</h2>
+    <p>Una pantalla con todos los entrenos guardados. Cada tarjeta muestra el día, la ruta de ejercicios en el orden en que se hicieron y la mejor serie de cada uno. Al tocarla se abre el detalle con todas las series, y desde ahí se puede editar.</p>
+  </header>
+  <div class="fila">
+
+    <!-- Historial: lista -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span style="font-weight:600">Historial</span><span style="width:44px"></span></div>
+        <select class="field" style="height:44px;font-size:14px;font-weight:600"><option>Todas las rutinas</option></select>
+        <span class="mes">Diciembre 2026 · 4 entrenos</span>
+        <div class="hcard"><div class="hdia"><small>MIÉ</small><b>9</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Espalda y bíceps</span><span class="mut" style="font-size:12px">58 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Dominadas</span><span class="disp" style="font-size:13px">0 × 10</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Remo con barra</span><span class="disp" style="font-size:13px">70 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">3</span> Jalón al pecho</span><span class="disp" style="font-size:13px">65 × 10</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">4</span> Curl con barra <span class="tag" style="font-size:10px;padding:1px 6px">Biserie</span></span><span class="disp" style="font-size:13px">35 × 10</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">5</span> Curl martillo</span><span class="disp" style="font-size:13px">16 × 12</span></div>
+          </div></div></div>
+        <div class="hcard"><div class="hdia"><small>LUN</small><b>7</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Pecho y tríceps</span><span class="mut" style="font-size:12px">64 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Press de banca</span><span class="disp" style="font-size:13px">77,5 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Press inclinado mancuernas</span><span class="disp" style="font-size:13px">30 × 9</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">3</span> Aperturas con mancuernas</span><span class="disp" style="font-size:13px">16 × 12</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">4</span> Extensión en polea</span><span class="disp" style="font-size:13px">30 × 12</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">5</span> Press francés</span><span class="disp" style="font-size:13px">25 × 10</span></div>
+          </div><span class="editado">Editado el 8 dic</span></div></div>
+        <div class="hcard"><div class="hdia"><small>SÁB</small><b>5</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Pierna</span><span class="mut" style="font-size:12px">71 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Sentadilla</span><span class="disp" style="font-size:13px">100 × 6</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Prensa</span><span class="disp" style="font-size:13px">200 × 10</span></div>
+            <div class="row between"><span class="mut">+ 4 ejercicios más</span></div>
+          </div></div></div>
+        <span class="mes">Noviembre 2026 · 14 entrenos</span>
+        <div class="hcard"><div class="hdia"><small>JUE</small><b>26</b></div><div class="col" style="gap:8px;flex:1;min-width:0">
+          <div class="row between"><span class="disp" style="font-size:17px">Pecho y tríceps</span><span class="mut" style="font-size:12px">66 min</span></div>
+          <div class="col" style="gap:4px;font-size:13px">
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">1</span> Press de banca</span><span class="disp" style="font-size:13px">80 × 8</span></div>
+            <div class="row between"><span class="tx2"><span class="acc" style="font-weight:700">2</span> Press inclinado mancuernas</span><span class="disp" style="font-size:13px">30 × 8</span></div>
+            <div class="row between"><span class="mut">+ 3 ejercicios más</span></div>
+          </div></div></div>
+      </main></div></div>
+      <figcaption><b>Historial · lista</b><span>Agrupado por mes, el más reciente arriba. Se puede filtrar por rutina. La cifra a la derecha es la mejor serie del ejercicio ese día (kg × reps). Con más de 5 ejercicios se muestran los 2 primeros y “+ N más”… o todos (ver decisiones).</span></figcaption>
+    </figure>
+
+    <!-- Historial: detalle -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span style="font-weight:600">Entreno</span><button class="pill out marca" style="height:36px;font-size:13px;margin-right:8px">Editar</button></div>
+        <div class="col" style="gap:4px"><span class="mut" style="font-size:13px">Lunes, 7 de diciembre · 6:12 p. m.</span><h2>Pecho y tríceps</h2></div>
+        <div class="grid3"><div class="stat"><span class="mut" style="font-size:12px">Duración</span><b>64<small> min</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Volumen</span><b>8.420<small> kg</small></b></div><div class="stat"><span class="mut" style="font-size:12px">Series</span><b>18</b></div></div>
+        <div class="card" style="gap:8px">
+          <div class="row" style="gap:10px"><span class="num">1</span><span class="disp" style="font-size:17px;flex:1">Press de banca</span><span class="tag">kg</span></div>
+          <table class="htab"><thead><tr><th>Serie</th><th>Peso</th><th>Reps</th><th style="text-align:right">Descanso</th></tr></thead><tbody>
+            <tr><td>1</td><td class="n">77,5</td><td class="n">8</td><td class="mut" style="text-align:right">2:05</td></tr>
+            <tr><td>2</td><td class="n">77,5</td><td class="n">8</td><td class="mut" style="text-align:right">2:10</td></tr>
+            <tr><td>3</td><td class="n">75</td><td class="n">7</td><td class="mut" style="text-align:right">2:00</td></tr>
+            <tr><td>4</td><td class="n">70 → 60</td><td class="n">8 → 10</td><td class="mut" style="text-align:right">—</td></tr>
+          </tbody></table>
+        </div>
+        <div class="card" style="gap:8px">
+          <div class="row" style="gap:10px"><span class="num">2</span><span class="disp" style="font-size:17px;flex:1">Press inclinado con mancuernas</span><span class="tag">kg</span></div>
+          <table class="htab"><thead><tr><th>Serie</th><th>Peso</th><th>Reps</th><th style="text-align:right">Descanso</th></tr></thead><tbody>
+            <tr><td>1</td><td class="n">30</td><td class="n">9</td><td class="mut" style="text-align:right">1:45</td></tr>
+            <tr><td>2</td><td class="n">30</td><td class="n">8</td><td class="mut" style="text-align:right">1:50</td></tr>
+            <tr><td>3</td><td class="n">27,5</td><td class="n">9</td><td class="mut" style="text-align:right">—</td></tr>
+          </tbody></table>
+        </div>
+        <div class="card" style="gap:8px">
+          <div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">A</span><span class="disp" style="font-size:17px;flex:1">Extensión en polea</span><span class="tag acc">Biserie</span></div>
+          <table class="htab"><tbody>
+            <tr><td>1</td><td class="n">30</td><td class="n">12</td><td class="mut" style="text-align:right">—</td></tr>
+            <tr><td>2</td><td class="n">30</td><td class="n">11</td><td class="mut" style="text-align:right">—</td></tr>
+          </tbody></table>
+          <div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">B</span><span class="disp" style="font-size:17px;flex:1">Press francés</span></div>
+          <table class="htab"><tbody>
+            <tr><td>1</td><td class="n">25</td><td class="n">10</td><td class="mut" style="text-align:right">1:30</td></tr>
+            <tr><td>2</td><td class="n">25</td><td class="n">9</td><td class="mut" style="text-align:right">—</td></tr>
+          </tbody></table>
+        </div>
+      </main></div></div>
+      <figcaption><b>Historial · detalle</b><span>Todas las series en orden, con peso, reps y descanso real. Las pirámides se ven como “70 → 60”, los unilaterales con una fila por lado (Izq./Der.). Las biseries van juntas, marcadas A y B.</span></figcaption>
+    </figure>
+
+    <!-- Historial: editar -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico" aria-label="Descartar cambios"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span style="font-weight:600">Editar entreno</span><span style="width:44px"></span></div>
+        <div class="grid2"><label class="col" style="gap:6px"><span class="sec">Fecha</span><input type="date" class="field" value="2026-12-07"></label><label class="col" style="gap:6px"><span class="sec">Hora</span><input type="time" class="field" value="18:12" style="color-scheme:dark"></label></div>
+        <div class="card" style="gap:8px">
+          <div class="row" style="gap:10px"><span class="num">1</span><span class="disp" style="font-size:17px;flex:1">Press de banca</span><span class="useg"><button class="on">kg</button><button>lb</button></span></div>
+          <table class="htab"><thead><tr><th>Serie</th><th style="text-align:center">kg</th><th style="text-align:center">Reps</th><th></th></tr></thead><tbody>
+            <tr><td>1</td><td><input class="sin" value="77,5"></td><td><input class="sin" value="8"></td><td style="width:40px"><button class="ico" style="width:36px;height:36px;color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>
+            <tr><td>2</td><td><input class="sin marca" value="80"></td><td><input class="sin" value="8"></td><td><button class="ico" style="width:36px;height:36px;color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>
+            <tr><td>3</td><td><input class="sin" value="75"></td><td><input class="sin" value="7"></td><td><button class="ico" style="width:36px;height:36px;color:var(--mut)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></td></tr>
+          </tbody></table>
+          <div class="row" style="gap:8px"><span class="tag">+ Añadir serie</span><span class="tag" style="color:var(--bad)">Quitar ejercicio</span></div>
+        </div>
+        <div class="card" style="gap:8px">
+          <div class="row" style="gap:10px"><span class="num">2</span><span class="disp" style="font-size:17px;flex:1">Press inclinado con mancuernas</span><span class="useg"><button class="on">kg</button><button>lb</button></span></div>
+          <table class="htab"><tbody>
+            <tr><td>1</td><td><input class="sin" value="30"></td><td><input class="sin" value="9"></td><td style="width:40px"></td></tr>
+            <tr><td>2</td><td><input class="sin" value="30"></td><td><input class="sin" value="8"></td><td></td></tr>
+          </tbody></table>
+        </div>
+        <button class="btn dash">+ Añadir ejercicio</button>
+        <button class="btn soft" style="color:var(--bad);font-size:15px">Borrar este entreno</button>
+      </main></div>
+      <div class="bar"><div class="in"><button class="btn">Guardar cambios</button></div></div>
+      </div>
+      <figcaption><b>Historial · editar</b><span>Se cambian pesos, reps, unidad, fecha y hora; se agregan o quitan series y ejercicios. Nada se guarda hasta “Guardar cambios”; la X pregunta si descartar. El borrado del entreno pasa aquí (sale de la lista de Estadísticas).</span></figcaption>
+    </figure>
+
+    <!-- Entradas al historial -->
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app">
+        <div class="row between"><h1>Estadísticas</h1><button class="pill out"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Coach IA</button></div>
+        <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button>4 sem</button><button class="on">2 meses</button><button>6 meses</button><button>Todo</button></div>
+        <div class="col" style="gap:8px"><div class="row between"><span class="sec">Historial</span><span class="acc marca" style="font-size:13px;font-weight:700;padding:2px 6px">Ver todo (43)</span></div>
+          <div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Espalda y bíceps</span><span class="mut" style="font-size:13px">9 dic, 58 min, 17 series</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Pecho y tríceps</span><span class="mut" style="font-size:13px">7 dic, 64 min, 18 series</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="item" style="border:0"><div class="col" style="gap:3px;flex:1"><span style="font-weight:600">Pierna</span><span class="mut" style="font-size:13px">5 dic, 71 min, 20 series</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+        <div class="col" style="gap:8px;margin-top:8px"><span class="sec">Y en Inicio, al ver un día pasado:</span>
+        <div class="card"><div class="row between" style="align-items:flex-start"><div class="col" style="gap:6px"><span class="sec acc">Entreno de las 6:12 p. m.</span><span class="disp" style="font-size:24px">Pecho y tríceps</span></div><span class="tag">5 ejercicios</span></div>
+          <div class="item"><div class="col" style="gap:3px;flex:1;min-width:0"><span style="font-weight:600">Press de banca</span><span class="mut" style="font-size:13px">4 series: 77,5×8 · 77,5×8 · 75×7 · 70×8</span></div></div>
+          <button class="btn soft marca" style="color:var(--tx)">Ver detalle y editar</button></div></div>
+      </main></div>
+      <nav class="tabs"><div class="in">
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Rutinas</button>
+        <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Cuerpo</button>
+        <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+      </div></nav></div>
+      <figcaption><b>Cómo se llega</b><span>Desde Estadísticas (“Ver todo” y tocando un entreno de la lista) y desde Inicio al revisar un día pasado. No agrega una pestaña nueva abajo.</span></figcaption>
+    </figure>
+
+  </div>
+  <div class="decisiones">
+    <h3>Decisiones (aprobadas el 10 dic 2026)</h3>
+    <ol>
+      <li><b>Dónde vive:</b> propongo entrar desde Estadísticas e Inicio, sin quinta pestaña. Alternativa: una pestaña “Historial” en la barra de abajo.</li>
+      <li><b>Tarjetas de la lista:</b> propongo mostrar todos los ejercicios con su mejor serie (la ruta completa de un vistazo). Alternativa más corta: los 2 primeros y “+ N más”.</li>
+      <li><b>Al editar</b> se recalculan solas las estadísticas, los récords y el “mejor entreno” que se usa de referencia. La tarjeta queda marcada “Editado el …”.</li>
+      <li><b>Sin cambiar el orden</b> de los ejercicios al editar (sería otra pantalla más). Si lo quieres, lo agrego.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section class="bloque" id="campos">
+  <header>
+    <span class="estado nuevo">Aprobada · implementada</span>
+    <h2>2 · Campos de peso y reps sin la sombra</h2>
+    <p>Hoy los campos vacíos muestran en gris el peso y las reps de referencia, que ya aparecen en la columna de al lado. La sombra pasa a decir qué va en cada campo: la unidad del ejercicio (kg o lb) y “#” para las repeticiones.</p>
+  </header>
+  <div class="fila">
+    <figure class="pant antes">
+      <div class="phone" style="height:auto"><div style="padding:16px 14px">
+        <div class="sets">
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="sblk done"><div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="mut" style="font-size:12px">80 × 8</span><input class="sin" value="80"><input class="sin" value="8"><button class="chk on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk cur"><div class="srow"><span style="text-align:center;font-weight:700">2</span><span class="mut" style="font-size:12px">80 × 7</span><input class="sin marca" placeholder="80"><input class="sin marca" placeholder="7"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk"><div class="srow"><span style="text-align:center;font-weight:700">3</span><span class="mut" style="font-size:12px">75 × 8</span><input class="sin" placeholder="75"><input class="sin" placeholder="8"><span></span></div></div>
+        </div>
+      </div></div>
+      <figcaption><b><span class="etq a">Antes</span>“80 × 7” se ve dos veces</b><span>En la columna Mejor y otra vez como sombra dentro de los campos.</span></figcaption>
+    </figure>
+    <figure class="pant">
+      <div class="phone" style="height:auto"><div style="padding:16px 14px">
+        <div class="sets">
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="sblk done"><div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="mut" style="font-size:12px">80 × 8</span><input class="sin" value="80"><input class="sin" value="8"><button class="chk on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk cur"><div class="srow"><span style="text-align:center;font-weight:700">2</span><span class="mut" style="font-size:12px">80 × 7</span><input class="sin marca" placeholder="kg"><input class="sin marca" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk"><div class="srow"><span style="text-align:center;font-weight:700">3</span><span class="mut" style="font-size:12px">75 × 8</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><span></span></div></div>
+        </div>
+      </div></div>
+      <figcaption><b><span class="etq d">Después</span>La sombra dice qué escribir</b><span>“kg” o “lb” según el ejercicio, y “#” en las reps. Los números de referencia quedan solo en su columna.</span></figcaption>
+    </figure>
+    <div class="nota"><b>Un detalle de comportamiento.</b> Hoy, si tocas el check con un campo vacío, la app lo llena con la sombra (la referencia). Al quitar la sombra eso quedaría invisible.
+      <ul><li><b>Propuesta:</b> mantenerlo. Check con campos vacíos = “hice lo mismo que la referencia”, que sigue a la vista en la columna de al lado. Es el atajo más rápido en el gimnasio.</li>
+      <li>Alternativa: exigir que escribas peso y reps antes de marcar.</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section class="bloque" id="referencia">
+  <header>
+    <span class="estado nuevo">Aprobada · implementada</span>
+    <h2>3 · Referencia: mejor entreno o entreno anterior</h2>
+    <p>Arriba de la tabla de series hay un selector <b>Mejor | Anterior</b>, y la cabecera de la columna dice cuál se está viendo. “Mejor” es lo de hoy (el mejor entreno del ejercicio en cualquier rutina). “Anterior” es la última vez que hiciste esta misma rutina. Se puede cambiar en cualquier momento del entreno.</p>
+  </header>
+  <div class="fila">
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="col" style="gap:2px;align-items:center"><span class="mut" style="font-size:13px">Pecho y tríceps</span><span class="disp" style="font-size:20px">12:48</span></div><button class="pill" style="height:40px;border-radius:12px">Terminar</button></div>
+        <div class="col" style="gap:8px"><div class="row between mut" style="font-size:12px"><span>Bloque 1 de 5</span><span>1 de 6 series</span></div><div class="prog"><span class="cur"></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>Press de banca</h2><span class="mut" style="font-size:13px">Descanso 2:00</span><span class="mut" style="font-size:12px">Referencia: mejor entreno, 26 nov (hace 2 semanas)</span></div><span class="useg"><button class="on">kg</button><button>lb</button></span></div>
+        <div class="ejfotos"><button><img src="../../resources/ejercicios/press-de-banca-0.webp" alt=""><small>Inicio</small></button><button><img src="../../resources/ejercicios/press-de-banca-1.webp" alt=""><small>Final</small></button></div>
+        <div class="sets">
+          <div class="row between" style="padding:4px 2px 2px"><span class="sec">Referencia</span><span class="refseg marca"><span class="on">Mejor</span><span>Anterior</span></span></div>
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="sblk done"><div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="mut" style="font-size:12px">80 × 8</span><input class="sin" value="80"><input class="sin" value="8"><button class="chk on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk cur"><div class="srow"><span style="text-align:center;font-weight:700">2</span><span class="mut" style="font-size:12px">80 × 7</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+            <div class="row" style="gap:6px;padding:0 2px 6px 42px"><span class="tag">+ Peso (pirámide)</span></div></div>
+          <div class="row" style="gap:8px;margin-top:4px"><button class="btn soft" style="height:44px;font-size:14px">+ Añadir serie</button></div>
+        </div>
+      </main></div>
+      <div class="bar"><div class="in"><button class="ico box" style="width:52px;height:52px;border-radius:14px" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" style="flex:1;font-size:15px">Hecha, iniciar descanso</button><button class="ico box" style="width:52px;height:52px;border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+      </div>
+      <figcaption><b><span class="etq d">Mejor</span>Como hoy</b><span>Mejor entreno del ejercicio: 26 nov, 80 × 8 y 80 × 7.</span></figcaption>
+    </figure>
+
+    <figure class="pant">
+      <div class="phone"><div class="scr"><main class="app nonav">
+        <div class="row between" style="margin:-12px -8px 0"><button class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="col" style="gap:2px;align-items:center"><span class="mut" style="font-size:13px">Pecho y tríceps</span><span class="disp" style="font-size:20px">12:48</span></div><button class="pill" style="height:40px;border-radius:12px">Terminar</button></div>
+        <div class="col" style="gap:8px"><div class="row between mut" style="font-size:12px"><span>Bloque 1 de 5</span><span>1 de 6 series</span></div><div class="prog"><span class="cur"></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>Press de banca</h2><span class="mut" style="font-size:13px">Descanso 2:00</span><span class="mut marca" style="font-size:12px">Referencia: entreno anterior de esta rutina, 7 dic (hace 3 días)</span></div><span class="useg"><button class="on">kg</button><button>lb</button></span></div>
+        <div class="ejfotos"><button><img src="../../resources/ejercicios/press-de-banca-0.webp" alt=""><small>Inicio</small></button><button><img src="../../resources/ejercicios/press-de-banca-1.webp" alt=""><small>Final</small></button></div>
+        <div class="sets">
+          <div class="row between" style="padding:4px 2px 2px"><span class="sec">Referencia</span><span class="refseg"><span>Mejor</span><span class="on">Anterior</span></span></div>
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Anterior</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="sblk done"><div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="mut" style="font-size:12px">77,5 × 8</span><input class="sin" value="80"><input class="sin" value="8"><button class="chk on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+          <div class="sblk cur"><div class="srow"><span style="text-align:center;font-weight:700">2</span><span class="mut" style="font-size:12px">77,5 × 8</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+            <div class="row" style="gap:6px;padding:0 2px 6px 42px"><span class="tag">+ Peso (pirámide)</span></div></div>
+          <div class="row" style="gap:8px;margin-top:4px"><button class="btn soft" style="height:44px;font-size:14px">+ Añadir serie</button></div>
+        </div>
+      </main></div>
+      <div class="bar"><div class="in"><button class="ico box" style="width:52px;height:52px;border-radius:14px" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn" style="flex:1;font-size:15px">Hecha, iniciar descanso</button><button class="ico box" style="width:52px;height:52px;border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+      </div>
+      <figcaption><b><span class="etq d">Anterior</span>La última vez de esta rutina</b><span>Pecho y tríceps del 7 dic: 77,5 × 8 en las dos primeras series. La línea bajo el nombre dice de dónde salen los números.</span></figcaption>
+    </figure>
+
+    <figure class="pant">
+      <div class="phone" style="height:auto"><div style="padding:20px 14px;display:flex;flex-direction:column;gap:14px">
+        <span class="sec">Biserie: el selector va una vez, arriba de las rondas</span>
+        <div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:13px;flex:1">Ronda 2 de 3</span><span class="refseg"><span>Mejor</span><span class="on">Anterior</span></span></div>
+        <div class="sets" style="border:1.5px solid var(--acc)"><div class="row between" style="padding:4px 2px 0"><span style="font-size:13px;font-weight:700;color:var(--acc)">Ronda 2</span><span class="mut" style="font-size:12px">Ahora: A</span></div>
+          <div class="srow"><span class="num" style="width:30px;height:26px;font-size:12px">A</span><span class="mut" style="font-size:12px">30 × 11</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+          <div class="srow"><span class="num" style="width:30px;height:26px;font-size:12px">B</span><span class="mut" style="font-size:12px">25 × 9</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+        </div>
+        <span class="sec" style="margin-top:6px">Sin ese ejercicio en el entreno anterior</span>
+        <div class="sets"><div class="row between" style="padding:4px 2px 2px"><span class="sec">Referencia</span><span class="refseg"><span>Mejor</span><span class="on">Anterior</span></span></div>
+          <div class="srow head"><span style="text-align:center">Serie</span><span>Anterior</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
+          <div class="srow"><span style="text-align:center;font-weight:700">1</span><span class="mut" style="font-size:12px">—</span><input class="sin" placeholder="kg"><input class="sin" placeholder="#"><button class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div></div>
+        <span class="mut" style="font-size:12px">Bajo el nombre: “No lo hiciste la última vez de esta rutina (7 dic)”.</span>
+      </div></div>
+      <figcaption><b>Casos especiales</b><span>En biseries el selector aplica a todos los ejercicios del bloque. Si el ejercicio no estuvo la vez anterior, la columna queda en “—”.</span></figcaption>
+    </figure>
+
+    <div class="nota"><b>Cómo se comporta el selector</b>
+      <ul>
+        <li>Vale para <b>todo el entreno</b>: si eliges “Anterior” en el primer ejercicio, los siguientes también lo muestran. Se recuerda si minimizas la app.</li>
+        <li>Al empezar cada entreno arranca en <b>“Mejor”</b>, como hoy.</li>
+        <li>Cambia la columna, la línea bajo el nombre, lo que usa el check con campos vacíos y el “A continuación” de la pantalla de descanso.</li>
+        <li>No toca lo que ya escribiste ni las series hechas.</li>
+        <li>Con “Anterior”, si una serie no existió esa vez (hoy haces 4, la vez pasada 3), la cuarta queda en “—”.</li>
+      </ul></div>
+  </div>
+  <div class="decisiones">
+    <h3>Decisiones (aprobadas el 10 dic 2026)</h3>
+    <ol>
+      <li><b>“Anterior” = última vez de la misma rutina.</b> Si el entreno no viene de una rutina, “Anterior” usa la última vez que hiciste ese ejercicio.</li>
+      <li><b>Arranca en “Mejor”</b> cada entreno. Alternativa: recordar la última opción que usaste.</li>
+      <li><b>Un selector para todo el entreno</b>, no uno por ejercicio.</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>
