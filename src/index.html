@@ -92,6 +92,11 @@ nav.tabs button.on{color:var(--acc);font-weight:600}
 .srow.cur{background:var(--s2)}
 .sin{height:40px;width:100%;border-radius:10px;text-align:center;font-size:16px;font-weight:700;outline:none;color:var(--tx);background:var(--bg);border:1.5px solid var(--line2)}
 .sin:focus{border-color:var(--acc)}
+.sin::placeholder{color:#565C64;font-weight:600;font-size:13px}
+/* selector de referencia del entreno: Mejor | Anterior */
+.refseg{display:inline-grid;grid-template-columns:1fr 1fr;height:30px;padding:3px;gap:3px;border-radius:9px;background:var(--bg);border:1px solid var(--line);flex-shrink:0}
+.refseg button{border:0;border-radius:6px;background:transparent;color:var(--mut);font-weight:700;font-size:11px;padding:0 8px}
+.refseg button.on{background:var(--acc);color:var(--acc-tx)}
 .srow.done .sin{background:transparent;border-color:transparent}
 /* una serie = bloque de filas (pirámide: varios pesos; unilateral: izquierdo y derecho) */
 .sblk{border-radius:12px;display:flex;flex-direction:column}
@@ -497,7 +502,20 @@ function mejorEj(ejId){
   }
   return mejor;
 }
-function mejorVez(ejId){ const m = mejorEj(ejId); return m ? m.series : null; }
+/* Referencia del entreno en curso: S.activo.ref = 'mejor' (por defecto) o 'anterior'.
+   'anterior' = la última vez que se hizo esta misma rutina; si el entreno no viene de una rutina, la última vez del ejercicio.
+   Devuelve { tipo, inicio, series } (series null si no hay datos) o null si no hay ninguna sesión que sirva. */
+const refModo = () => S.activo && S.activo.ref === 'anterior' ? 'anterior' : 'mejor';
+function refEj(ejId){
+  if (refModo() === 'mejor') { const m = mejorEj(ejId); return m ? { tipo: 'mejor', inicio: m.inicio, series: m.series } : null; }
+  const rid = S.activo && S.activo.rutinaId;
+  if (!rid) { for (const s of S.sesiones) { const series = s.ejercicios.filter(x => x.ejId === ejId).reduce((t, x) => t.concat(x.series), []); if (series.length) return { tipo: 'ultima', inicio: s.inicio, series: series }; } return null; }
+  const s = S.sesiones.find(x => x.rutinaId === rid);
+  if (!s) return null;
+  const series = s.ejercicios.filter(x => x.ejId === ejId).reduce((t, x) => t.concat(x.series), []);
+  return { tipo: 'anterior', inicio: s.inicio, series: series.length ? series : null };
+}
+function refVez(ejId){ const r = refEj(ejId); return r ? r.series : null; }
 /* libras */
 const LB = 0.45359237;
 const aKg = (v, u) => u === 'lb' ? Math.round(v * LB * 1000) / 1000 : v;
@@ -749,10 +767,10 @@ function celdaActual(ex, s, p, l){
 }
 const celdaNueva = (h, b) => { const s = h || b; return { kg: '', reps: '', sugKg: s && s.kg !== '' && s.kg != null ? s.kg : '', sugReps: s && s.reps ? s.reps : '', hayPrev: !!h }; };
 function pasoNuevo(ex, h, b){ return ex.uni ? { I: celdaNueva(h('I'), b('I')), D: celdaNueva(h('D'), b('D')) } : celdaNueva(h(''), b('')); }
-// Serie nueva: guía = la serie efectiva k del mejor entreno. Si ese entreno no tuvo serie k, la serie va vacía
-// (sin sugerencia): no se copia la serie anterior. Solo un ejercicio sin historial toma la serie anterior de hoy.
+// Serie nueva: guía = la serie efectiva k del entreno de referencia (mejor o anterior). Si ese entreno no tuvo serie k,
+// la serie va vacía (sin sugerencia): no se copia la serie anterior. Solo un ejercicio sin referencia toma la serie anterior de hoy.
 function nuevaSerie(ex, k){
-  const hist = mejorVez(ex.ejId), hs = hist ? hist[k] : null;
+  const hist = refVez(ex.ejId), hs = hist ? hist[k] : null;
   const ant = hist ? null : ex.series.slice().reverse().find(z => !z.skip);
   const nP = hs ? (hs.pasos ? hs.pasos.length : 1) : (ant ? ant.pasos.length : 1);
   const pasos = [];
@@ -767,7 +785,36 @@ function fotosEntreno(ejId){
   if (!f.length) return '<button class="tag" style="border:0;cursor:pointer;align-self:flex-start;display:flex;gap:6px;align-items:center" data-a="fotoEj" data-id="' + esc(ejId) + '">' + I.cam + 'Agregar foto del ejercicio</button>';
   return '<div class="ejfotos' + (f.length > 1 ? '' : ' uno') + '">' + f.map((src, i) => '<button data-a="fotoEj" data-id="' + esc(ejId) + '" aria-label="Ver foto en grande"><img src="' + src + '" alt="' + (f.length > 1 ? (i ? 'Posición final' : 'Posición inicial') : 'Foto') + ' de ' + esc(ejName(ejId)) + '" loading="lazy">' + (f.length > 1 ? '<small>' + (i ? 'Final' : 'Inicio') + '</small>' : '') + '</button>').join('') + '</div>';
 }
-function mejorTxt(ejId){ const m = mejorEj(ejId); return m ? '<span class="mut" style="font-size:12px">Referencia: mejor entreno, ' + esc(dstr(m.inicio)) + ' (' + esc(relDay(m.inicio)) + ')</span>' : ''; }
+// Línea bajo el nombre del ejercicio: de dónde salen los números de referencia.
+function refTxt(ejId){
+  const r = refEj(ejId), f = t => esc(dstr(t)) + ' (' + esc(relDay(t)) + ')';
+  let t = '';
+  if (!r) t = refModo() === 'anterior' ? (S.activo && S.activo.rutinaId ? 'Aún no hay un entreno anterior de esta rutina' : 'Aún no has hecho este ejercicio') : '';
+  else if (r.tipo === 'mejor') t = 'Referencia: mejor entreno, ' + f(r.inicio);
+  else if (r.tipo === 'ultima') t = 'Referencia: la última vez que lo hiciste, ' + f(r.inicio);
+  else t = r.series ? 'Referencia: entreno anterior de esta rutina, ' + f(r.inicio) : 'No lo hiciste la última vez de esta rutina (' + esc(dstr(r.inicio)) + ')';
+  return t ? '<span class="mut" style="font-size:12px">' + t + '</span>' : '';
+}
+// Selector Mejor | Anterior (vale para todo el entreno)
+function refSeg(){
+  const m = refModo();
+  return '<span class="refseg" role="group" aria-label="Referencia">' + [['mejor','Mejor'],['anterior','Anterior']].map(([k, t]) => '<button class="' + (m === k ? 'on' : '') + '" data-a="refModo" data-m="' + k + '" aria-pressed="' + (m === k) + '">' + t + '</button>').join('') + '</span>';
+}
+// Al cambiar la referencia se recalculan las sugerencias de las series sin marcar (lo escrito no se toca).
+function recalcRef(){
+  S.activo.ejercicios.forEach(ex => {
+    const hist = refVez(ex.ejId);
+    ex.series.forEach((s, r) => {
+      if (s.done || s.skip) return;
+      const hs = hist ? hist[histIdx(ex, r)] : null;
+      const ant = hist ? null : ex.series.slice(0, r).reverse().find(z => !z.skip);
+      s.pasos.forEach((x, p) => {
+        const nuevo = pasoNuevo(ex, l => celdaH(hs, p, l), l => ant ? celdaActual(ex, ant, p, l) : (!hist && p > 0 ? celdaActual(ex, s, p - 1, l) : null));
+        (ex.uni ? LADOS : ['']).forEach(l => { const c = l ? x[l] : x, n = l ? nuevo[l] : nuevo; c.sugKg = n.sugKg; c.sugReps = n.sugReps; c.hayPrev = n.hayPrev; });
+      });
+    });
+  });
+}
 const histIdx = (ex, r) => ex.series.slice(0, r).filter(z => !z.skip).length;
 function exNuevo(ejId, uni, descanso, grupo){
   const ue = ultimoEj(ejId);
@@ -777,7 +824,7 @@ function startEntreno(r, orden){
   if (S.activo) { toast('Ya tienes un entreno en curso.'); go('entreno'); return; }
   const items = JSON.parse(JSON.stringify(orden || r.items)); normalizarGrupos(items);
   // cada ejercicio arranca con 1 serie; las demás se agregan durante el entreno
-  S.activo = { id: uid(), rutinaId: r.id, nombre: r.nombre, inicio: Date.now(), idx: 0, descanso: null,
+  S.activo = { id: uid(), rutinaId: r.id, nombre: r.nombre, inicio: Date.now(), idx: 0, descanso: null, ref: 'mejor',
     ejercicios: items.map(it => { const ex = exNuevo(it.ejId, it.unilateral, descDe(it), it.grupo); ex.series.push(nuevaSerie(ex, 0)); return ex; }) };
   KN.notif.init(true).then(() => { restSig = ''; syncEntreno(); });
   saveActivo();
@@ -803,8 +850,8 @@ function filasSerie(e, r, etiqueta, cur){
       const d = ' data-e="' + e + '" data-i="' + r + '" data-p="' + p + '" data-l="' + l + '"';
       h += '<div class="srow">' + (primera ? etiqueta : '<span></span>') +
         '<span class="col" style="gap:1px;min-width:0">' + (tag ? '<span class="ptag">' + tag + '</span>' : '') + '<span class="mut" style="font-size:12px">' + prev + '</span></span>' +
-        '<input class="sin" inputmode="decimal" aria-label="Peso en ' + u + (tag ? ', ' + tag : '') + '" data-in="set"' + d + ' data-f="kg" value="' + esc(c.kg) + '" placeholder="' + (isNaN(sk) ? '' : r1(deKg(sk, u))) + '">' +
-        '<input class="sin" inputmode="numeric" aria-label="Repeticiones' + (tag ? ', ' + tag : '') + '" data-in="set"' + d + ' data-f="reps" value="' + esc(c.reps) + '" placeholder="' + esc(c.sugReps) + '">' +
+        '<input class="sin" inputmode="decimal" aria-label="Peso en ' + u + (tag ? ', ' + tag : '') + '" data-in="set"' + d + ' data-f="kg" value="' + esc(c.kg) + '" placeholder="' + u + '">' +
+        '<input class="sin" inputmode="numeric" aria-label="Repeticiones' + (tag ? ', ' + tag : '') + '" data-in="set"' + d + ' data-f="reps" value="' + esc(c.reps) + '" placeholder="#">' +
         (primera ? '<button class="chk' + (s.done ? ' on' : '') + '" data-a="toggleSet" data-e="' + e + '" data-i="' + r + '" aria-pressed="' + s.done + '" aria-label="Marcar serie hecha">' + I.check + '</button>' : '<span></span>') + '</div>';
     });
   });
@@ -813,8 +860,8 @@ function filasSerie(e, r, etiqueta, cur){
 }
 function addPaso(e, r){
   const ex = S.activo.ejercicios[e], s = ex.series[r], p = s.pasos.length;
-  const hist = mejorVez(ex.ejId), hs = hist ? hist[histIdx(ex, r)] : null;
-  // con historial, un peso que no hubo en el mejor entreno va vacío; sin historial se sugiere el peso anterior de hoy
+  const hist = refVez(ex.ejId), hs = hist ? hist[histIdx(ex, r)] : null;
+  // con referencia, un peso que no hubo en el mejor entreno va vacío; sin historial se sugiere el peso anterior de hoy
   s.pasos.push(pasoNuevo(ex, l => celdaH(hs, p, l), l => hist ? null : celdaActual(ex, s, p - 1, l)));
 }
 function vEntreno(){
@@ -831,13 +878,13 @@ function vEntreno(){
   if (!esBi) {
     const ex = a.ejercicios[a.idx];
     const rows = ex.series.map((s, r) => filasSerie(a.idx, r, '<span style="text-align:center;font-weight:700">' + (r+1) + '</span>', !!(abierta && abierta.r === r))).join('');
-    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span>' + mejorTxt(ex.ejId) + '</div>' + segUnidad(a.idx) + '</div>' + fotosEntreno(ex.ejId) +
+    cuerpo = '<div class="row" style="align-items:flex-start;gap:12px"><div class="col" style="gap:6px;flex:1;min-width:0"><h2>' + esc(ejName(ex.ejId)) + '</h2><span class="mut" style="font-size:13px">' + (ex.uni ? 'Unilateral: anota cada lado. ' : '') + 'Descanso ' + descTxt(ex.descanso) + '</span>' + refTxt(ex.ejId) + '</div>' + segUnidad(a.idx) + '</div>' + fotosEntreno(ex.ejId) +
       (abierta ? '<button class="btn ghost" style="height:46px;font-size:15px" data-a="abrirBiserie">' + I.link + ' Hacer biserie con otro ejercicio</button>' : '') +
-      '<div class="sets"><div class="srow head"><span style="text-align:center">Serie</span><span>Mejor</span><span style="text-align:center">' + ex.unidad + '</span><span style="text-align:center">Reps</span><span></span></div>' + rows + botonesSerie(ex.series.length > 1, 'serie') + '</div>';
+      '<div class="sets"><div class="row between" style="padding:4px 2px 2px"><span class="sec">Referencia</span>' + refSeg() + '</div><div class="srow head"><span style="text-align:center">Serie</span><span>' + (refModo() === 'anterior' ? 'Anterior' : 'Mejor') + '</span><span style="text-align:center">' + ex.unidad + '</span><span style="text-align:center">Reps</span><span></span></div>' + rows + botonesSerie(ex.series.length > 1, 'serie') + '</div>';
   } else {
     const ultimo = a.ejercicios[m[m.length - 1]];
-    cuerpo = '<div class="col" style="gap:8px"><div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:13px;flex:1">' + (abierta ? 'Ronda ' + (abierta.r + 1) + ' de ' + R : R + ' rondas hechas') + '</span>' + (abierta ? '<button class="tag" style="border:0;cursor:pointer" data-a="deshacerBiserie">Deshacer</button>' : '') + '</div>' +
-      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span>' + miniEj(a.ejercicios[i].ejId, 48, true) + '<span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + mejorTxt(a.ejercicios[i].ejId) + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
+    cuerpo = '<div class="col" style="gap:8px"><div class="row" style="gap:8px"><span class="tag acc">Biserie</span><span class="mut" style="font-size:13px;flex:1">' + (abierta ? 'Ronda ' + (abierta.r + 1) + ' de ' + R : R + ' rondas hechas') + '</span>' + (abierta ? '<button class="tag" style="border:0;cursor:pointer" data-a="deshacerBiserie">Deshacer</button>' : '') + refSeg() + '</div>' +
+      m.map(i => '<div class="row" style="gap:10px"><span class="num" style="background:var(--acc);color:var(--acc-tx)">' + L(i) + '</span>' + miniEj(a.ejercicios[i].ejId, 48, true) + '<span class="col" style="gap:2px;flex:1;min-width:0"><span class="disp" style="font-size:18px;line-height:1.2">' + esc(ejName(a.ejercicios[i].ejId)) + '</span>' + (a.ejercicios[i].uni ? '<span class="mut" style="font-size:12px">Unilateral</span>' : '') + refTxt(a.ejercicios[i].ejId) + '</span>' + segUnidad(i) + '</div>').join('') + '</div>' +
       '<div class="item" style="font-size:13px;color:var(--tx2);padding:10px 12px">Haz ' + m.map(L).join(' y luego ') + ' sin descansar. El descanso (' + descTxt(ultimo.descanso) + ') arranca al terminar la ronda.</div>';
     for (let r = 0; r < R; r++) {
       const cur = abierta && abierta.r === r, done = m.every(i => { const s = a.ejercicios[i].series[r]; return !s || s.done; });
@@ -1688,6 +1735,7 @@ const A = {
   ordenOriginal: () => { const r = rutById(ui.previa.rutinaId); if (!r) return; const it = JSON.parse(JSON.stringify(r.items)); normalizarGrupos(it); ui.previa.items = it; render(); },
   empezarPrevia: () => { const p = ui.previa, r = p && rutById(p.rutinaId); ui.previa = null; if (r) startEntreno(r, p.items); else go('rutinas'); },
   toggleUni: el => { const it = ui.draft.items[+el.dataset.i]; it.unilateral = !it.unilateral; render(); },
+  refModo: el => { const a = S.activo; if (!a) return; const m = el.dataset.m === 'anterior' ? 'anterior' : 'mejor'; if (refModo() === m) return; a.ref = m; recalcRef(); saveActivo(); render(); },
   unidad: el => { S.activo.ejercicios[+el.dataset.e].unidad = el.dataset.u === 'lb' ? 'lb' : 'kg'; saveActivo(); render(); },
   addPaso: el => { addPaso(+el.dataset.e, +el.dataset.i); saveActivo(); render(); },
   delPaso: el => { const s = S.activo.ejercicios[+el.dataset.e].series[+el.dataset.i]; if (s.pasos.length > 1) s.pasos.pop(); saveActivo(); render(); },
